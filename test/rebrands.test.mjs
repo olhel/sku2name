@@ -96,3 +96,49 @@ test('every entry names a rename that only runs one way', () => {
     assert.notEqual(String(retired), String(current));
   }
 });
+
+/* ---------- specific supersessions, each dated by the history ---------- */
+
+// These are not brand tokens. Each is one rename the reconstructed history
+// records on one date, where Microsoft's CSV has not caught up. They were
+// chosen by hand from the nine the history proves, rather than by flipping
+// source precedence, which was measured and rejected: 29 names move and 19 of
+// those are pure case churn.
+test('a superseded whole-product name loses to the current one', () => {
+  const cases = [
+    ['Microsoft 365 E5 Security', 'Microsoft Defender Suite'],
+    ['Microsoft 365 A3 for students use benefit', 'Microsoft 365 A3 student use benefits'],
+    ['Microsoft 365 A5 for students use benefit', 'Microsoft 365 A5 student use benefits'],
+    [
+      'Dynamics 365 Sales Professional Attach to Qualifying Dynamics 365 Base Offer',
+      'Dynamics 365 for Sales Professional Attach to Qualifying Dynamics 365 Base Offer',
+    ],
+  ];
+  for (const [retired, current] of cases) {
+    assert.equal(rebrandRank(retired, [retired, current]), 1, retired);
+    assert.equal(rebrandRank(current, [retired, current]), 0, current);
+  }
+});
+
+test('the education entry is written against the phrase, not the tier', () => {
+  // One rule covers A3, A5 and any tier Microsoft adds later.
+  assert.equal(
+    rebrandRank('Microsoft 365 A1 for students use benefit', [
+      'Microsoft 365 A1 for students use benefit',
+      'Microsoft 365 A1 student use benefits',
+    ]),
+    1
+  );
+});
+
+test('a superseded pattern never matches the name that replaced it', () => {
+  // If both sides matched the same string a name would be demoted against
+  // itself, so this pins the asymmetry for the two phrase-based entries.
+  assert.equal(rebrandRank('Microsoft 365 A3 student use benefits', ['Microsoft 365 A3 student use benefits']), 0);
+  assert.equal(
+    rebrandRank('Dynamics 365 for Sales Professional Attach to Qualifying Dynamics 365 Base Offer', [
+      'Dynamics 365 for Sales Professional Attach to Qualifying Dynamics 365 Base Offer',
+    ]),
+    0
+  );
+});

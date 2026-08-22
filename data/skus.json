@@ -1472,12 +1472,12 @@
   {
     "aliases": {
       "productName": [
-        "Microsoft 365 A3 student use benefits"
+        "Microsoft 365 A3 for students use benefit"
       ],
       "stringId": []
     },
     "firstDocumented": "2021-08-04",
-    "productName": "Microsoft 365 A3 for students use benefit",
+    "productName": "Microsoft 365 A3 student use benefits",
     "renamedFrom": [],
     "servicePlanIds": [
       "c68f8d98-5534-41c8-bf36-22fa496fa792",
@@ -2668,12 +2668,12 @@
   {
     "aliases": {
       "productName": [
-        "Dynamics 365 for Sales Professional Attach to Qualifying Dynamics 365 Base Offer"
+        "Dynamics 365 Sales Professional Attach to Qualifying Dynamics 365 Base Offer"
       ],
       "stringId": []
     },
     "firstDocumented": "2021-10-06",
-    "productName": "Dynamics 365 Sales Professional Attach to Qualifying Dynamics 365 Base Offer",
+    "productName": "Dynamics 365 for Sales Professional Attach to Qualifying Dynamics 365 Base Offer",
     "renamedFrom": [],
     "servicePlanIds": [
       "113feb6c-3fe4-4440-bddc-54d774bf0318",
@@ -2848,12 +2848,12 @@
   {
     "aliases": {
       "productName": [
-        "Microsoft Defender Suite"
+        "Microsoft 365 E5 Security"
       ],
       "stringId": []
     },
     "firstDocumented": "2021-03-17",
-    "productName": "Microsoft 365 E5 Security",
+    "productName": "Microsoft Defender Suite",
     "renamedFrom": [],
     "servicePlanIds": [
       "bf28f719-7844-4079-9c78-c1307898e192",
@@ -3714,12 +3714,12 @@
   {
     "aliases": {
       "productName": [
-        "Microsoft 365 A5 student use benefits"
+        "Microsoft 365 A5 for students use benefit"
       ],
       "stringId": []
     },
     "firstDocumented": "2021-08-04",
-    "productName": "Microsoft 365 A5 for students use benefit",
+    "productName": "Microsoft 365 A5 student use benefits",
     "renamedFrom": [],
     "servicePlanIds": [
       "4a51bca5-1eff-43f5-878c-177680f191af",

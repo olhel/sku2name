@@ -7663,7 +7663,7 @@
     "18250162-5d87-4436-a834-d795c15c80f3": {
       "firstSeen": "2026-08-18",
       "lastKnown": {
-        "name": "Microsoft 365 A3 for students use benefit",
+        "name": "Microsoft 365 A3 student use benefits",
         "technical": "M365EDU_A3_STUUSEBNFT"
       },
       "retired": false,
@@ -7987,7 +7987,7 @@
     "245e6bf9-411e-481e-8611-5c08595e2988": {
       "firstSeen": "2026-08-18",
       "lastKnown": {
-        "name": "Dynamics 365 Sales Professional Attach to Qualifying Dynamics 365 Base Offer",
+        "name": "Dynamics 365 for Sales Professional Attach to Qualifying Dynamics 365 Base Offer",
         "technical": "D365_SALES_PRO_ATTACH"
       },
       "retired": false,
@@ -8032,7 +8032,7 @@
     "26124093-3d78-432b-b5dc-48bf992543d5": {
       "firstSeen": "2026-08-18",
       "lastKnown": {
-        "name": "Microsoft 365 E5 Security",
+        "name": "Microsoft Defender Suite",
         "technical": "IDENTITY_THREAT_PROTECTION"
       },
       "retired": false,
@@ -8320,7 +8320,7 @@
     "31d57bc7-3a05-4867-ab53-97a17835a411": {
       "firstSeen": "2026-08-18",
       "lastKnown": {
-        "name": "Microsoft 365 A5 for students use benefit",
+        "name": "Microsoft 365 A5 student use benefits",
         "technical": "M365EDU_A5_STUUSEBNFT"
       },
       "retired": false,

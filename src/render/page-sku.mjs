@@ -129,7 +129,7 @@ function aliasNote(sku) {
   return html`<div class="note">
       <strong>Also appears in Microsoft's data as:</strong>
       ${raw(names.map((name) => `<span class="mono">${name}</span>`).join(', '))}.
-      sku2name shows the most common spelling. Every variant is searchable.
+      sku2name picks one by <a href="/data/#names">a published rule</a>. Every variant is searchable.
     </div>`;
 }
 

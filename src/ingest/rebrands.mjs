@@ -1,5 +1,7 @@
-// Microsoft brand renames, used to prefer the current name for a product when
-// both spellings are published.
+// Names Microsoft has superseded, used to prefer the current one when both are
+// still published. Two kinds of entry: brand renames that run across many
+// products, and specific supersessions where the reconstructed history records
+// Microsoft renaming one thing on one date.
 //
 // This exists because staleness is not a property of either source file. The
 // markdown leads the CSV 5 cases to 1 on brand tokens, which looks like grounds
@@ -14,9 +16,14 @@
 // of the same GUID carries the current brand, so if Microsoft never published
 // the new name for a product, the old one still wins and the page is not wrong.
 //
-// Deliberately absent: Microsoft 365 E5 Security against Microsoft Defender
-// Suite. That is a repositioning rather than a token swap, both names are in
-// use, and it is one SKU. It belongs in a decision, not in a rule.
+// A general "prefer whatever the history renamed it to" rule was measured and
+// rejected. It would move 24 names and only about 5 are improvements. The rest
+// hand the page to a markdown defect the other ranks exist to reject:
+// "Dynamics 365 Team Members_wDynamicsRetail", "RETIRED - Outlook Customer
+// Manager", a Flow entry with two names and a GUID fused into one string, and
+// "Office Online for Education", which is the older name Microsoft briefly
+// reverted to. The history says what the markdown last said, which is not the
+// same as what Microsoft currently calls a product.
 
 /**
  * `retired` marks a candidate as carrying the old brand, `current` marks one as
@@ -45,6 +52,26 @@ export const REBRANDS = [
     // PowerApps became two words, Power Apps, in 2020.
     retired: /powerapps/i,
     current: /\bpower apps\b/i,
+  },
+  {
+    // Not a token swap like the ones above, but a whole-product rename,
+    // recorded in the history on 6 November 2025.
+    retired: /\bmicrosoft 365 e5 security\b/i,
+    current: /\bmicrosoft defender suite\b/i,
+  },
+  {
+    // Microsoft fixed the grammar of the education SKUs, A3 on 2 September
+    // 2022 and A5 on 28 October 2022. Written against the phrase rather than
+    // the tier so both are covered by one entry, and any later tier too.
+    retired: /\bfor students use benefit\b/i,
+    current: /\bstudent use benefits\b/i,
+  },
+  {
+    // "for" restored on 1 September 2022, bringing the attach SKU back into
+    // line with the rest of the Dynamics 365 Sales Professional family, which
+    // never lost it.
+    retired: /\bdynamics 365 sales professional attach\b/i,
+    current: /\bdynamics 365 for sales professional attach\b/i,
   },
 ];
 
