@@ -22,8 +22,8 @@
 //
 //   Cosmetic renames are separated from real ones. In September 2022 Microsoft
 //   retitled 90 SKUs from ALL CAPS to Title Case in one editorial pass.
-//   Measured over the whole range, 118 of 195 renames are case, dash style or
-//   spacing alone, and publishing those would bury the 77 that matter.
+//   Measured over the whole range, 231 of the 494 renames are case, dash style
+//   or spacing alone, and publishing those would bury the 263 that matter.
 //
 //   Revisions producing an identical dataset collapse. Most commits to this
 //   file are metadata or prose and change no licensing fact at all.
@@ -119,11 +119,23 @@ export function snapshotOf(markdown) {
       name: pickCanonical(sku.productNames, { kind: 'product' }),
     });
   }
-  const plans = new Map();
+  // A plan's friendly name is observed once per SKU that includes it, and the
+  // spellings disagree, so the same canonical rule the live site uses decides
+  // which one this revision counts as. Taking the first observation instead
+  // would invent renames every time the table order changed.
+  const planNames = new Map();
   for (const observation of parsed.planObservations || []) {
-    if (!plans.has(observation.planId)) {
-      plans.set(observation.planId, { id: observation.technicalName || null });
-    }
+    if (!planNames.has(observation.planId)) planNames.set(observation.planId, { technical: [], friendly: [] });
+    const entry = planNames.get(observation.planId);
+    if (observation.technicalName) entry.technical.push({ name: observation.technicalName, count: 1 });
+    if (observation.friendlyName) entry.friendly.push({ name: observation.friendlyName, count: 1 });
+  }
+  const plans = new Map();
+  for (const [planId, names] of planNames) {
+    plans.set(planId, {
+      id: pickCanonical(names.technical, { kind: 'technical' }),
+      name: pickCanonical(names.friendly, { kind: 'friendly' }),
+    });
   }
   return { skus, plans };
 }
@@ -176,10 +188,23 @@ export function diffSnapshots(before, after, date) {
     });
   }
   for (const [guid, plan] of after.plans) {
-    if (!before.plans.has(guid) && !before.skus.has(guid)) add('plan-added', guid, { id: plan.id });
+    if (!before.plans.has(guid) && !before.skus.has(guid)) {
+      add('plan-added', guid, { id: plan.id, name: plan.name });
+    }
   }
   for (const [guid, plan] of before.plans) {
-    if (!after.plans.has(guid) && !after.skus.has(guid)) add('plan-removed', guid, { id: plan.id });
+    if (!after.plans.has(guid) && !after.skus.has(guid)) {
+      add('plan-removed', guid, { id: plan.id, name: plan.name });
+    }
+  }
+  for (const [guid, plan] of after.plans) {
+    const was = before.plans.get(guid);
+    if (!was || !was.name || !plan.name || was.name === plan.name) continue;
+    add(isCosmeticRename(was.name, plan.name) ? 'plan-retitled' : 'plan-renamed', guid, {
+      id: plan.id,
+      from: was.name,
+      to: plan.name,
+    });
   }
   return events;
 }
@@ -188,7 +213,7 @@ export function diffSnapshots(before, after, date) {
 export function datasetSignature(snapshot) {
   return hashValue({
     skus: [...snapshot.skus.entries()].sort((a, b) => byCodeUnit(a[0], b[0])),
-    plans: [...snapshot.plans.keys()].sort(byCodeUnit),
+    plans: [...snapshot.plans.entries()].sort((a, b) => byCodeUnit(a[0], b[0])),
   });
 }
 

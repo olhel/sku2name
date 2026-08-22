@@ -102,9 +102,16 @@ async function main() {
       }
     : null;
 
+  // Reconstructed from the markdown's git history by scripts/backfill-history.mjs,
+  // committed, and read here rather than regenerated: it needs a few hundred
+  // network fetches and never belongs in a scheduled run. Absent is fine, the
+  // dataset simply carries no former names.
+  const history = await readJsonIfPresent(join(DATA_DIR, 'history.json'), null);
+
   const dataset = normalizeDataset(merged, {
     registry: previousRegistry,
     firstSeen: started.slice(0, 10),
+    history,
   });
 
   console.log(`  merged   ${dataset.counts.skus} SKUs, ${dataset.counts.servicePlans} plans, ${dataset.counts.edges} edges`);
@@ -130,7 +137,11 @@ async function main() {
 
   // Determinism self-check: catches an accidental Date.now() or an unsorted
   // iteration the moment it is introduced.
-  const second = normalizeDataset(merged, { registry: previousRegistry, firstSeen: started.slice(0, 10) });
+  const second = normalizeDataset(merged, {
+    registry: previousRegistry,
+    firstSeen: started.slice(0, 10),
+    history,
+  });
   if (second.datasetHash !== dataset.datasetHash) {
     console.error('FATAL: normalization is not deterministic. Two runs produced different hashes.');
     process.exit(1);

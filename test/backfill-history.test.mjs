@@ -9,14 +9,15 @@ import {
 
 const snap = (skus = [], plans = []) => ({
   skus: new Map(skus.map(([guid, id, name]) => [guid, { id, name }])),
-  plans: new Map(plans.map(([guid, id]) => [guid, { id }])),
+  plans: new Map(plans.map(([guid, id, name = null]) => [guid, { id, name }])),
 });
 
 /* ---------- cosmetic against genuine ---------- */
 
 // In September 2022 Microsoft retitled 90 SKUs from ALL CAPS to Title Case in
-// one editorial pass. Across the whole history 118 of 195 renames are of this
-// kind, and reporting them as product renames would bury the 77 that matter.
+// one editorial pass. Across the whole history 231 of the 494 renames are of
+// this kind, and reporting them as product renames would bury the 263 real
+// ones.
 test('case, dash style and spacing are not renames', () => {
   assert.equal(isCosmeticRename('AZURE ACTIVE DIRECTORY BASIC', 'Azure Active Directory Basic'), true);
   assert.equal(isCosmeticRename('Dynamics 365 Operations – Device', 'Dynamics 365 Operations - Device'), true);
@@ -88,7 +89,9 @@ test('and the reverse direction is recognised too', () => {
 
 test('a plain plan addition is still reported as one', () => {
   const events = diffSnapshots(snap(), snap([], [['p1', 'NEW_PLAN']]), '2025-01-01');
-  assert.deepEqual(events, [{ date: '2025-01-01', type: 'plan-added', guid: 'p1', id: 'NEW_PLAN' }]);
+  assert.deepEqual(events, [
+    { date: '2025-01-01', type: 'plan-added', guid: 'p1', id: 'NEW_PLAN', name: null },
+  ]);
 });
 
 /* ---------- collapsing no-op revisions ---------- */
@@ -127,4 +130,12 @@ test('snapshotOf reads a markdown revision into GUID-keyed maps', () => {
     name: 'Microsoft 365 E5',
   });
   assert.ok(out.plans.has('22222222-2222-2222-2222-222222222222'));
+});
+
+test('a plan rename is separated from a plan retitling too', () => {
+  const before = snap([], [['p1', 'ATP', 'Office 365 Advanced Threat Protection'], ['p2', 'X', 'THE THING']]);
+  const after = snap([], [['p1', 'ATP', 'Microsoft Defender for Office 365'], ['p2', 'X', 'The Thing']]);
+  const types = Object.fromEntries(diffSnapshots(before, after, '2021-05-21').map((e) => [e.guid, e.type]));
+  assert.equal(types.p1, 'plan-renamed');
+  assert.equal(types.p2, 'plan-retitled');
 });

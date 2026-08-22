@@ -1,6 +1,7 @@
 [
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "POWER AUTOMATE FOR PROJECT P1"
       ],
@@ -19,6 +20,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -35,6 +37,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -51,6 +54,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "[DO NOT USE] Virtual Agent for GCC"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -67,6 +73,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -83,6 +90,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -99,6 +107,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -115,6 +124,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -131,6 +141,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -147,6 +158,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Microsoft Social Engagement Enterprise"
+      ],
       "friendly": [
         "MICROSOFT SOCIAL ENGAGEMENT - SERVICE DISCONTINUATION",
         "Retired - Microsoft Social Engagement",
@@ -167,6 +181,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -183,6 +198,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Power Virtual Agents for Office 365 P2"
       ],
@@ -201,6 +217,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -217,6 +234,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -233,6 +251,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -249,6 +268,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 for Shared Use 2 vCPU, 8 GB, 128 GB"
       ],
@@ -267,6 +287,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "COMMON DATA SERVICE - O365 P2 GCC"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -283,6 +306,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Microsoft 365 Phone System Virtual User for Government"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -299,6 +325,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -315,6 +342,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -331,6 +359,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "POWER VIRTUAL AGENTS FOR OFFICE 365 P1",
         "Power Virtual Agents for Office 365 P1"
@@ -350,6 +379,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -366,6 +396,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Flow for Office 365"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -382,6 +415,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Privacy Management - Subject Rights Request (1 - Exchange) (93d24177-c2c3-408a-821d-3d25dfa66e7a)<br/Privacy Management - Subject Rights Request (1)"
+      ],
       "friendly": [
         "Privacy Management - Subject Rights Request (1 - Exchange)",
         "Privacy Management - Subject Rights Request (1) (PRIVACY_MANGEMENT_DSR_1)"
@@ -401,6 +437,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -417,6 +454,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -433,6 +471,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Kaizala"
       ],
@@ -451,6 +490,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft 365 Apps for Business",
         "OFFICE 365 BUSINESS"
@@ -470,6 +510,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -486,6 +527,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -502,6 +544,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -518,6 +561,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -534,6 +578,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365_COPILOT_SHAREPOINT"
       ],
@@ -552,6 +597,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "POWERAPPS FOR DYNAMICS 365"
       ],
@@ -570,6 +616,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -586,6 +633,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -602,6 +650,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -618,6 +667,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -634,6 +684,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -650,6 +701,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -666,6 +718,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -682,6 +735,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft 365 E5 EEA (no Teams) without Audio Conferencing",
         "RETIRED - Commercial data protection for Microsoft Copilot"
@@ -701,6 +755,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 2 vCPU 4 GB 256 GB"
       ],
@@ -719,6 +774,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -735,6 +791,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -751,6 +808,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 8 vCPU 32 GB 512 GB"
       ],
@@ -769,6 +827,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -785,6 +844,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -801,6 +861,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -817,6 +878,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "FLOW FOR OFFICE 365",
         "POWER AUTOMATE FOR OFFICE 365"
@@ -836,6 +898,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SKYPE FOR BUSINESS ONLINE (PLAN 2)"
       ],
@@ -854,6 +917,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -870,6 +934,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EXCHANGE FOUNDATION",
         "EXCHANGE_S_FOUNDATION"
@@ -889,6 +954,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_RETAIL"
       ],
@@ -907,6 +973,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYNAMICS 365 FOR SUPPLY CHAIN MANAGEMENT"
       ],
@@ -925,6 +992,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "POWERAPPS FOR DYNAMICS 365",
         "PROJECT ONLINE ESSENTIALS"
@@ -944,6 +1012,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -960,6 +1029,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -976,6 +1046,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -992,6 +1063,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1008,6 +1080,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1024,6 +1097,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1040,6 +1114,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "ONEDRIVESTANDARD"
       ],
@@ -1058,6 +1133,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1074,6 +1150,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1090,6 +1167,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Azure Advanced Threat Protection"
+      ],
       "friendly": [
         "MICROSOFT DEFENDER FOR IDENTITY"
       ],
@@ -1108,6 +1188,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1124,6 +1205,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1140,6 +1222,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1156,6 +1239,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 4 vCPU 16 GB 512 GB"
       ],
@@ -1174,6 +1258,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Teams Calling Plan pay-as-you-go - country zone 1"
       ],
@@ -1192,6 +1277,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1208,6 +1294,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT FORMS (PLAN E1)"
       ],
@@ -1226,6 +1313,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1242,6 +1330,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1258,6 +1347,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1274,6 +1364,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1290,6 +1381,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1306,6 +1398,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EXCHANGE ONLINE ARCHIVING FOR EXCHANGE ONLINE",
         "EXCHANGE_S_ARCHIVE_ADDON",
@@ -1326,6 +1419,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "COMMON DATA SERVICE",
         "Common Data Service - VIRAL",
@@ -1346,6 +1440,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1362,6 +1457,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1378,6 +1474,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1394,6 +1491,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1410,6 +1508,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1426,6 +1525,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1442,6 +1542,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFTBOOKINGS"
       ],
@@ -1460,6 +1561,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1476,6 +1578,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 2 vCPU 4 GB 128 GB"
       ],
@@ -1494,6 +1597,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 2 vCPU 8 GB 256 GB"
       ],
@@ -1512,6 +1616,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "AZURE RIGHTS MANAGEMENT PREMIUM FOR GOVERNMENT"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -1528,6 +1635,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1544,6 +1652,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1560,6 +1669,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1576,6 +1686,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1592,6 +1703,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Azure Active Directory Basic for EDU"
+      ],
       "friendly": [
         "Azure Active Directory Basic for Education",
         "Microsoft Entra Basic for EDU",
@@ -1613,6 +1727,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1629,6 +1744,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 4 vCPU 16 GB 128 GB"
       ],
@@ -1647,6 +1763,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1663,6 +1780,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1679,6 +1797,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1695,6 +1814,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 8 vCPU 32 GB 256 GB"
       ],
@@ -1713,6 +1833,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "FLOW FOR DYNAMICS 365"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -1729,6 +1852,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1745,6 +1869,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "RETIRED - Places Core"
       ],
@@ -1763,6 +1888,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "BI_AZURE_P0"
       ],
@@ -1781,6 +1907,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1797,6 +1924,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1813,6 +1941,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1829,6 +1958,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT POWER BI REPORTING AND ANALYTICS PLAN 1"
       ],
@@ -1847,6 +1977,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1863,6 +1994,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Windows 10 Enterprise (Original)"
+      ],
       "friendly": [
         "WINDOWS 10 ENTERPRISE"
       ],
@@ -1881,6 +2015,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1897,6 +2032,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1913,6 +2049,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1929,6 +2066,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1945,6 +2083,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 2 vCPU 4 GB 64 GB"
       ],
@@ -1963,6 +2102,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1979,6 +2119,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -1995,6 +2136,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "FORMS FOR GOVERNMENT (PLAN E3)"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -2011,6 +2155,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2027,6 +2172,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2043,6 +2189,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2059,6 +2206,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT FORMS (PLAN E3)"
       ],
@@ -2077,6 +2225,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2093,6 +2242,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2109,6 +2259,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2125,6 +2276,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service - O365 P3"
       ],
@@ -2143,6 +2295,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service - O365 F1 GCC"
       ],
@@ -2161,6 +2314,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2177,6 +2331,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2193,6 +2348,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2209,6 +2365,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Intune Advanced Analytics"
       ],
@@ -2227,6 +2384,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2243,6 +2401,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Information Protection and Governance Analytics - Standard"
       ],
@@ -2261,6 +2420,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2277,6 +2437,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2293,6 +2454,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2309,6 +2471,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "CDS_FOR_IOM"
       ],
@@ -2327,6 +2490,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "VISIO WEB APP",
         "Visio web app"
@@ -2346,6 +2510,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "MICROSOFT STREAM FOR O365 FOR GOVERNMENT (E3)"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -2362,6 +2529,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2378,6 +2546,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2394,6 +2563,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2410,6 +2580,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 4 vCPU 16 GB 256 GB"
       ],
@@ -2428,6 +2599,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2444,6 +2616,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2460,6 +2633,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "COMMON DATA SERVICE"
       ],
@@ -2478,6 +2652,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYNAMICS 365 FOR SALES"
       ],
@@ -2496,6 +2671,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 4 vCPU 16 GB 128 GB"
       ],
@@ -2514,6 +2690,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "ADALLOM_S_STANDALONE",
         "MICROSOFT CLOUD APP SECURITY",
@@ -2534,6 +2711,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2550,6 +2728,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2566,6 +2745,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2582,6 +2762,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 8 vCPU 32 GB 128 GB"
       ],
@@ -2600,6 +2781,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365_ADVANCED_AUDITING"
       ],
@@ -2618,6 +2800,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYNAMICS 365 FOR TALENT: ONBOARD"
       ],
@@ -2636,6 +2819,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "TEAMS_GOV"
       ],
@@ -2654,6 +2838,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2670,6 +2855,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2686,6 +2872,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2702,6 +2889,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2718,6 +2906,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 4 vCPU 16 GB 256 GB"
       ],
@@ -2736,6 +2925,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2752,6 +2942,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2768,6 +2959,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2784,6 +2976,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2800,6 +2993,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2816,6 +3010,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2832,6 +3027,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2848,6 +3044,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Dynamics 365 AI for Market Insights – Free"
       ],
@@ -2866,6 +3063,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INSIGHTS BY MYANALYTICS"
       ],
@@ -2884,6 +3082,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2900,6 +3099,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2916,6 +3116,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2932,6 +3133,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2948,6 +3150,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2964,6 +3167,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2980,6 +3184,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -2996,6 +3201,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3012,6 +3218,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3028,6 +3235,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "WHITEBOARD (FIRSTLINE)"
       ],
@@ -3046,6 +3254,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3062,6 +3271,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3078,6 +3288,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3094,6 +3305,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3110,6 +3322,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3126,6 +3339,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3142,6 +3356,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3158,6 +3373,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Azure Active Directory for Education"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -3174,6 +3392,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3190,6 +3409,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3206,6 +3426,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 1 vCPU 2 GB 64 GB"
       ],
@@ -3224,6 +3445,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 4 vCPU 16 GB 512 GB"
       ],
@@ -3242,6 +3464,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3258,6 +3481,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3274,6 +3498,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Domestic Calling for Government"
       ],
@@ -3292,6 +3517,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3308,6 +3534,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3324,6 +3551,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3340,6 +3568,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3356,6 +3585,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3372,6 +3602,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INTUNE_A_VL"
       ],
@@ -3390,6 +3621,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Audio Conferencing"
+      ],
       "friendly": [
         "MCOMEETADV"
       ],
@@ -3408,6 +3642,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3424,6 +3659,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3440,6 +3676,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3456,6 +3693,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3472,6 +3710,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 2 vCPU 8 GB 128 GB"
       ],
@@ -3490,6 +3729,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3506,6 +3746,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365_COPILOT_BUSINESS_CHAT",
         "Microsoft 365 Chat"
@@ -3525,6 +3766,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "BPOS_S_TODO_3"
       ],
@@ -3543,6 +3785,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3559,6 +3802,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Stream for O365 K SKU",
         "STREAM_O365_K"
@@ -3578,6 +3822,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3594,6 +3839,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service - O365 P1"
       ],
@@ -3612,6 +3858,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3628,6 +3875,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "AAD_PREMIUM",
         "Azure Active Directory Premium P1",
@@ -3650,6 +3898,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "YAMMER MIDSIZE",
         "YAMMER_MIDSIZE"
@@ -3669,6 +3918,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3685,6 +3935,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "RETIRED - Microsoft Communications Compliance"
       ],
@@ -3703,6 +3954,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 8 vCPU 32 GB 512 GB"
       ],
@@ -3721,6 +3973,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3737,6 +3990,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT TEAMS"
       ],
@@ -3755,6 +4009,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3771,6 +4026,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3787,6 +4043,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3803,6 +4060,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft 365 Apps for Enterprise",
         "OFFICESUBSCRIPTION",
@@ -3823,6 +4081,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3839,6 +4098,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3855,6 +4115,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3871,6 +4132,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Project Online Desktop Client for Government"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -3887,6 +4151,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3903,6 +4168,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Retired - Microsoft Data Investigations"
       ],
@@ -3921,6 +4187,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3937,6 +4204,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3953,6 +4221,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3969,6 +4238,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -3985,6 +4255,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4001,6 +4272,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT 365 PHONE SYSTE",
         "MICROSOFT 365 PHONE SYSTEM"
@@ -4020,6 +4292,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4036,6 +4309,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4052,6 +4326,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4068,6 +4343,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 4 vCPU 16 GB 512 GB"
       ],
@@ -4086,6 +4362,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4102,6 +4379,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4118,6 +4396,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4134,6 +4413,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "PROJECT P1"
       ],
@@ -4152,6 +4432,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "WHITEBOARD_PLAN3"
       ],
@@ -4170,6 +4451,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EXCHANGE ONLINE KIOSK",
         "EXCHANGE_S_DESKLESS"
@@ -4189,6 +4471,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4205,6 +4488,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4221,6 +4505,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "FLOW_VIRTUAL_AGENT_BASE_MESSAGES"
       ],
@@ -4239,6 +4524,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_FP_ACC_PROTECTION"
       ],
@@ -4257,6 +4543,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Minecraft Education"
       ],
@@ -4275,6 +4562,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4291,6 +4579,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EQUIVIO_ANALYTICS"
       ],
@@ -4309,6 +4598,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4325,6 +4615,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DOMESTIC CALLING PLAN"
       ],
@@ -4343,6 +4634,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4359,6 +4651,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Remote Assist"
       ],
@@ -4377,6 +4670,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4393,6 +4687,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service - O365 P2"
       ],
@@ -4411,6 +4706,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4427,6 +4723,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4443,6 +4740,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4459,6 +4757,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4475,6 +4774,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4491,6 +4791,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "FLOW FREE"
       ],
@@ -4509,6 +4810,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 for Shared Use 2 vCPU, 8 GB, 256 GB"
       ],
@@ -4527,6 +4829,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Information Protection for Office 365 – Standard",
         "MIP_S_CLP1"
@@ -4546,6 +4849,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4562,6 +4866,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4578,6 +4883,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 2 vCPU 4 GB 128 GB"
       ],
@@ -4596,6 +4902,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4612,6 +4919,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4628,6 +4936,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4644,6 +4953,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4660,6 +4970,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4676,6 +4987,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4692,6 +5004,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 2 vCPU 4 GB 128 GB"
       ],
@@ -4710,6 +5023,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "SKYPE FOR BUSINESS PSTN DOMESTIC CALLING (120 Minutes)"
+      ],
       "friendly": [
         "DOMESTIC CALLING PLAN"
       ],
@@ -4728,6 +5044,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4744,6 +5061,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4760,6 +5078,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Kaizala Pro Plan 2"
       ],
@@ -4778,6 +5097,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4794,6 +5114,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "AZURE INFORMATION PROTECTION PREMIUM P2",
         "RMS_S_PREMIUM2"
@@ -4813,6 +5134,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Flow Plan 2"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -4829,6 +5153,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4845,6 +5170,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4861,6 +5187,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4877,6 +5204,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT TEAMS",
         "TEAMS1"
@@ -4896,6 +5224,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4912,6 +5241,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4928,6 +5258,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4944,6 +5275,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4960,6 +5292,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4976,6 +5309,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -4992,6 +5326,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5008,6 +5343,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Data Classification in Microsoft 365 - Company Level (MIP_S_EXCHANGE_CO)"
       ],
@@ -5026,6 +5362,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "OUTLOOK CUSTOMER MANAGER",
         "RETIRED - Outlook Customer Manager"
@@ -5045,6 +5382,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5061,6 +5399,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5077,6 +5416,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5093,6 +5433,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Dynamics 365 AI for Customer Service Virtual Agents Viral (ce312d15-8fdf-44c0-9974-a25a177125ee)Flow for CCI Bots",
         "FLOW_CCI_BOTS"
@@ -5112,6 +5453,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5128,6 +5470,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5144,6 +5487,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5160,6 +5504,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYNAMICS 365 FOR CUSTOMER SERVICE",
         "SHAREPOINT ONLINE (PLAN 2)",
@@ -5181,6 +5526,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "CDS_VIRTUAL_AGENT_BASE_MESSAGES"
       ],
@@ -5199,6 +5545,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5215,6 +5562,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "BPOS_S_TODO_1",
         "TO-DO (PLAN 1)"
@@ -5234,6 +5582,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5250,6 +5599,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5266,6 +5616,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5282,6 +5633,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5298,6 +5650,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Power_Pages_Internal_User"
       ],
@@ -5316,6 +5669,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_IOM"
       ],
@@ -5334,6 +5688,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "PREMIUM_ENCRYPTION"
       ],
@@ -5352,6 +5707,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5368,6 +5724,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5384,6 +5741,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5400,6 +5758,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5416,6 +5775,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SharePoint Plan 2 for EDU"
       ],
@@ -5434,6 +5794,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5450,6 +5811,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5466,6 +5828,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5482,6 +5845,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 8 vCPU 32 GB 128 GB"
       ],
@@ -5500,6 +5864,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 2 vCPU 4 GB 64 GB"
       ],
@@ -5518,6 +5883,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFTENDPOINTDLP"
       ],
@@ -5536,6 +5902,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5552,6 +5919,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "RECORDS_MANAGEMENT"
       ],
@@ -5570,6 +5938,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "VISIO DESKTOP APP"
       ],
@@ -5588,6 +5957,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Project Online for Education"
       ],
@@ -5606,6 +5976,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5622,6 +5993,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5638,6 +6010,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5654,6 +6027,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5670,6 +6044,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5686,6 +6061,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 8 vCPU 32 GB 256 GB"
       ],
@@ -5704,6 +6080,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5720,6 +6097,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5736,6 +6114,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5752,6 +6131,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5768,6 +6148,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MCOPSTN3"
       ],
@@ -5786,6 +6167,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SHAREPOINT PLAN 1"
       ],
@@ -5804,6 +6186,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5820,6 +6203,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "AZURE INFORMATION PROTECTION PREMIUM P1",
         "Azure Information Protection Premium P",
@@ -5841,6 +6225,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT STREAM FOR O365 E5 SKU",
         "Microsoft Stream for O365 E5 SKU"
@@ -5860,6 +6245,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5876,6 +6262,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5892,6 +6279,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5908,6 +6296,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "CUSTOMER_KEY"
       ],
@@ -5926,6 +6315,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5942,6 +6332,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5958,6 +6349,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "COMMUNICATIONS_DLP"
       ],
@@ -5976,6 +6368,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -5992,6 +6385,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service"
       ],
@@ -6010,6 +6404,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6026,6 +6421,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6042,6 +6438,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6058,6 +6455,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6074,6 +6472,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6090,6 +6489,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6106,6 +6506,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6122,6 +6523,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6138,6 +6540,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6154,6 +6557,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6170,6 +6574,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6186,6 +6591,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6202,6 +6608,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Kaizala Pro Plan 1"
       ],
@@ -6220,6 +6627,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6236,6 +6644,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT STREAM FOR O365 E1 SKU",
         "Microsoft Stream for O365 E1 SKU"
@@ -6255,6 +6664,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6271,6 +6681,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6287,6 +6698,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "YAMMER ENTERPRIS",
         "YAMMER ENTERPRISE",
@@ -6307,6 +6719,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6323,6 +6736,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Exchange Enterprise CAL Services (EOP DLP)"
       ],
@@ -6341,6 +6755,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6357,6 +6772,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "FLOW FOR OFFICE 365"
       ],
@@ -6375,6 +6791,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6391,6 +6808,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6407,6 +6825,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6423,6 +6842,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6439,6 +6859,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6455,6 +6876,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6471,6 +6893,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "UNIVERSAL PRINT"
       ],
@@ -6489,6 +6912,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6505,6 +6929,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6520,6 +6945,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6536,6 +6962,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6552,6 +6979,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "VIRTUAL_AGENT_BASE_MESSAGES"
       ],
@@ -6570,6 +6998,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "WINDOWS UPDATE FOR BUSINESS DEPLOYMENT SERVICE"
       ],
@@ -6588,6 +7017,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6604,6 +7034,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6620,6 +7051,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6636,6 +7068,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Azure Active Directory workload identities P2",
         "Microsoft Entra Workload ID P2"
@@ -6655,6 +7088,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6671,6 +7105,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6687,6 +7122,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "FLOW FOR DYNAMICS 365",
         "FLOW_DYN_APPS",
@@ -6709,6 +7145,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6725,6 +7162,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6741,6 +7179,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "[DO NOT USE] Virtual Agent for GCC High"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -6757,6 +7198,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6773,6 +7215,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Teams Rooms Basic"
+      ],
       "friendly": [
         "Teams_Room_Basic"
       ],
@@ -6791,6 +7236,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6807,6 +7253,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6823,6 +7270,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_IOM_USER"
       ],
@@ -6841,6 +7289,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6857,6 +7306,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6873,6 +7323,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6889,6 +7340,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "GRAPH_CONNECTORS_COPILOT"
       ],
@@ -6907,6 +7359,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6923,6 +7376,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6939,6 +7393,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6955,6 +7410,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6971,6 +7427,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -6987,6 +7444,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7003,6 +7461,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Azure Active Directory workload identities P1"
       ],
@@ -7021,6 +7480,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7037,6 +7497,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 1 vCPU 2 GB 64 GB"
       ],
@@ -7055,6 +7516,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Microsoft Defender Advanced Threat Protection"
+      ],
       "friendly": [
         "MICROSOFT DEFENDER FOR ENDPOINT",
         "Microsoft Defender For Endpoint",
@@ -7075,6 +7539,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7091,6 +7556,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYNAMICS 365 FOR FINANCIALS",
         "FLOW FOR DYNAMICS 365",
@@ -7113,6 +7579,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INTUNE_O365",
         "MOBILE DEVICE MANAGEMENT FOR OFFICE 365"
@@ -7132,6 +7599,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7148,6 +7616,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7164,6 +7633,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7180,6 +7650,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7196,6 +7667,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "LOCKBOX_ENTERPRISE_GOV"
       ],
@@ -7214,6 +7686,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365_COPILOT_CONNECTORS"
       ],
@@ -7232,6 +7705,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MFA_PREMIUM",
         "MICROSOFT AZURE MULTI-FACTOR AUTHENTICATION"
@@ -7251,6 +7725,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7267,6 +7742,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7283,6 +7759,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7299,6 +7776,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Sales Copilot Premium & Trial"
       ],
@@ -7317,6 +7795,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7333,6 +7812,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Office 365 Advanced Security Management"
       ],
@@ -7351,6 +7831,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "EXCHANGE PLAN 2G"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -7367,6 +7850,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7383,6 +7867,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT STAFFHUB"
       ],
@@ -7403,6 +7888,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7419,6 +7905,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7435,6 +7922,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7451,6 +7939,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Office 365 Advanced Threat Protection (Plan 2)"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -7467,6 +7958,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "WINDOWS 10 BUSINESS"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -7483,6 +7977,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7499,6 +7994,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7515,6 +8011,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7531,6 +8028,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT INTUNE"
       ],
@@ -7549,6 +8047,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7565,6 +8064,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7581,6 +8081,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "OFFICE FOR THE WEB (GOVERNMENT)"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -7597,6 +8100,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7613,6 +8117,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7629,6 +8134,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SHAREPOINT KIOSK",
         "SHAREPOINTDESKLESS",
@@ -7649,6 +8155,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7665,6 +8172,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7681,6 +8189,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7697,6 +8206,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7713,6 +8223,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service for Teams_F1"
       ],
@@ -7731,6 +8242,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7747,6 +8259,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DO NOT USE - AI Builder capacity Per User add-on"
       ],
@@ -7765,6 +8278,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYNAMICS 365 FOR FINANCIALS",
         "FLOW FOR DYNAMICS 365"
@@ -7784,6 +8298,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EXCHANGE FOUNDATION FOR GOVERNMENT",
         "EXCHANGE_S_FOUNDATION_GOV"
@@ -7805,6 +8320,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Stream for Office 365 for Government (E5)"
       ],
@@ -7823,6 +8339,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7839,6 +8356,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7855,6 +8373,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "POWER APPS FOR OFFICE 365",
         "POWERAPPS FOR OFFICE 365"
@@ -7874,6 +8393,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365_COPILOT_INTELLIGENT_SEARCH"
       ],
@@ -7892,6 +8412,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "ADALLOM_S_DISCOVERY",
         "CLOUD APP SECURITY DISCOVERY",
@@ -7912,6 +8433,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_CDS_RETAIL"
       ],
@@ -7930,6 +8452,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Privacy Management - Subject Rights Request (1)"
       ],
@@ -7948,6 +8471,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT SEARCH",
         "MICROSOFT_SEARCH"
@@ -7967,6 +8491,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Exchange Foundation for Government (922ba911-5694-4e99-a794-73aed9bfeec8)</br>Power BI Pro for Government"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -7983,6 +8510,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -7999,6 +8527,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8015,6 +8544,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8031,6 +8561,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8047,6 +8578,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8063,6 +8595,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service for Teams_P2"
       ],
@@ -8081,6 +8614,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8097,6 +8631,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8113,6 +8648,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8129,6 +8665,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8145,6 +8682,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8161,6 +8699,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8177,6 +8716,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8193,6 +8733,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT SOCIAL ENGAGEMENT - SERVICE DISCONTINUATION"
       ],
@@ -8211,6 +8752,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Teams for GCCHigh (AR)"
       ],
@@ -8229,6 +8771,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8245,6 +8788,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8261,6 +8805,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Skype for Business PSTN Calling Domestic Small"
       ],
@@ -8279,6 +8824,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8295,6 +8841,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EXCHANGE ONLINE (PLAN 1)"
       ],
@@ -8313,6 +8860,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8329,6 +8877,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8345,6 +8894,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "BPOS_S_DlpAddOn"
       ],
@@ -8363,6 +8913,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "PowerApps for Office 365 Plan 3"
       ],
@@ -8381,6 +8932,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8397,6 +8949,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8413,6 +8966,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Insider Risk Management - Exchange",
         "RETIRED - Microsoft Insider Risk Management"
@@ -8432,6 +8986,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8448,6 +9003,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8464,6 +9020,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Power BI Premium P"
       ],
@@ -8482,6 +9039,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "FLOW_FOR_IOM_USL"
       ],
@@ -8500,6 +9058,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT STREAM FOR O365 E3 SKU",
         "Microsoft Stream for O365 E3 SKU"
@@ -8519,6 +9078,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 4 vCPU 16 GB 256 GB"
       ],
@@ -8537,6 +9097,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8553,6 +9114,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8569,6 +9131,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "LOCKBOX_ENTERPRISE"
       ],
@@ -8587,6 +9150,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 2 vCPU 4 GB 256 GB"
       ],
@@ -8605,6 +9169,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8621,6 +9186,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8637,6 +9203,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SHAREPOINTLITE"
       ],
@@ -8655,6 +9222,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8671,6 +9239,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8687,6 +9256,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SWAY",
         "Sway"
@@ -8706,6 +9276,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8722,6 +9293,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8738,6 +9310,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MCOSTANDARD_GOV"
       ],
@@ -8756,6 +9329,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8772,6 +9346,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8788,6 +9363,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8804,6 +9380,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365 Communication Compliance",
         "MICROSOFT_COMMUNICATION_COMPLIANCE"
@@ -8823,6 +9400,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "WINDOWS STORE SERVICE"
       ],
@@ -8841,6 +9419,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8857,6 +9436,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8873,6 +9453,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8889,6 +9470,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8905,6 +9487,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365_COPILOT_APPS"
       ],
@@ -8923,6 +9506,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8939,6 +9523,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8955,6 +9540,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -8971,6 +9557,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "COMMON DATA SERVICE FOR PROJECT P1"
       ],
@@ -8989,6 +9576,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "COMMON DATA SERVICE FOR TEAMS_P2 GCC"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -9005,6 +9595,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 2 vCPU 4 GB 64 GB"
       ],
@@ -9023,6 +9614,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9039,6 +9631,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9055,6 +9648,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "VIVAENGAGE_CORE"
       ],
@@ -9073,6 +9667,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Sales Copilot Premium with Power Automate"
       ],
@@ -9091,6 +9686,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9107,6 +9703,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9123,6 +9720,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9139,6 +9737,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9155,6 +9754,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9171,6 +9771,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9187,6 +9788,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 2 vCPU 4 GB 256 GB"
       ],
@@ -9205,6 +9807,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows Store for Business EDU Store_faculty"
       ],
@@ -9223,6 +9826,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9239,6 +9843,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9255,6 +9860,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9271,6 +9877,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9287,6 +9894,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9303,6 +9911,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT STREAM"
       ],
@@ -9321,6 +9930,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9337,6 +9947,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9353,6 +9964,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Kaizala Pro Plan 3"
       ],
@@ -9371,6 +9983,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service for Teams_P3"
       ],
@@ -9389,6 +10002,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MCOIMP",
         "SKYPE FOR BUSINESS ONLINE (PLAN 1)"
@@ -9408,6 +10022,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "ONEDRIVEENTERPRISE"
       ],
@@ -9426,6 +10041,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9442,6 +10058,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9458,6 +10075,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9474,6 +10092,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9490,6 +10109,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9506,6 +10126,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SKYPE FOR BUSINESS ONLINE (PLAN 2) FOR MIDSIZ"
       ],
@@ -9524,6 +10145,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9540,6 +10162,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9556,6 +10179,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9572,6 +10196,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9588,6 +10213,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9604,6 +10230,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9620,6 +10247,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Workplace Analytics Insights User"
       ],
@@ -9638,6 +10266,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "FLOW FOR DYNAMICS 36",
         "FLOW FOR DYNAMICS 365"
@@ -9657,6 +10286,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9673,6 +10303,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "COMMON DATA SERVICE FOR DYNAMICS 365 SUPPLY CHAIN MANAGEMENT"
       ],
@@ -9691,6 +10322,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT PLANNE",
         "MICROSOFT PLANNER",
@@ -9711,6 +10343,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "GRAPH CONNECTORS SEARCH WITH INDEX"
+      ],
       "friendly": [
         "Graph Connectors Search with Index (Viva Topics)"
       ],
@@ -9729,6 +10364,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9745,6 +10381,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9761,6 +10398,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "WHITEBOARD (PLAN 1)"
       ],
@@ -9779,6 +10417,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "M365_COPILOT_TEAMS"
       ],
@@ -9797,6 +10436,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9813,6 +10453,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9829,6 +10470,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Power Virtual Agents for Office 365 F1"
       ],
@@ -9847,6 +10489,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9863,6 +10506,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9879,6 +10523,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9895,6 +10540,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9911,6 +10557,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "[DO NOT USE] Dataverse for Virtual Agent USL for GCC"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -9927,6 +10576,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9943,6 +10593,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9959,6 +10610,10 @@
   },
   {
     "aliases": {
+      "former": [
+        "Flow for Office 365 K1",
+        "Power Automate for Office 365 K1"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -9975,6 +10630,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -9991,6 +10647,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10007,6 +10664,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10023,6 +10681,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "AZURE INFORMATION PROTECTION PREMIUM P1",
         "MICROSOFT Microsoft Entra RIGHTS",
@@ -10048,6 +10707,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10064,6 +10724,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10080,6 +10741,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "COMMON DATA SERVICE FOR TEAMS_P1",
         "Common Data Service for Teams_P1"
@@ -10099,6 +10761,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10115,6 +10778,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10131,6 +10795,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10147,6 +10812,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10163,6 +10829,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10179,6 +10846,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10195,6 +10863,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10211,6 +10880,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INTUNE_A",
         "MICROSOFT INTUNE",
@@ -10231,6 +10901,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10247,6 +10918,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10263,6 +10935,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10279,6 +10952,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10295,6 +10969,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10311,6 +10986,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INFORMATION_BARRIERS"
       ],
@@ -10329,6 +11005,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10345,6 +11022,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "MICROSOFT AZURE ACTIVE DIRECTORY BASIC"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -10361,6 +11041,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10377,6 +11058,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10393,6 +11075,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10409,6 +11092,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10425,6 +11109,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10441,6 +11126,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "OFFICE MOBILE APPS FOR OFFICE 365",
         "OFFICEMOBILE_SUBSCRIPTION"
@@ -10460,6 +11146,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10476,6 +11163,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "POWERAPPS FOR OFFICE 36",
         "POWERAPPS FOR OFFICE 365"
@@ -10495,6 +11183,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_REGULATORY_SERVICE",
         "DYNAMICS 365 FOR FINANCE AND OPERATIONS ENTERPRISE EDITION - REGULATORY SERVICE",
@@ -10516,6 +11205,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "SHAREPOINT ONLINE (PLAN 1)"
+      ],
       "friendly": [
         "SHAREPOINT",
         "SHAREPOINT STANDARD",
@@ -10536,6 +11228,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10552,6 +11245,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "TOPIC EXPERIENCES"
+      ],
       "friendly": [
         "Viva Topics"
       ],
@@ -10570,6 +11266,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10586,6 +11283,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10602,6 +11300,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10618,6 +11317,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "BPOS_S_TODO_2"
       ],
@@ -10636,6 +11336,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10652,6 +11353,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10668,6 +11370,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service - O365 F1",
         "DYN365_CDS_O365_F1"
@@ -10687,6 +11390,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10703,6 +11407,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10719,6 +11424,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10735,6 +11441,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10751,6 +11458,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10767,6 +11475,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10783,6 +11492,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10799,6 +11509,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10815,6 +11526,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10831,6 +11543,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10847,6 +11560,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10863,6 +11577,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Retired - Microsoft Social Engagement"
       ],
@@ -10881,6 +11596,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "CCIBOTS_PRIVPREV_VIRAL"
       ],
@@ -10899,6 +11615,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10915,6 +11632,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10931,6 +11649,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10947,6 +11666,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_CDS_CCI_BOTS"
       ],
@@ -10965,6 +11685,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -10981,6 +11702,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Dataverse for Cust Insights BASE",
         "Dataverse for Cust Insights BASE",
@@ -11001,6 +11723,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11017,6 +11740,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11033,6 +11757,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EQUIVIO_ANALYTICS_GOV"
       ],
@@ -11051,6 +11776,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11067,6 +11793,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11083,6 +11810,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INTUNE_A_GOV"
       ],
@@ -11101,6 +11829,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "ML_CLASSIFICATION",
         "Microsoft ML-based classification"
@@ -11120,6 +11849,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Enterprise 2 vCPU 8 GB 256 GB"
       ],
@@ -11138,6 +11868,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11154,6 +11885,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11170,6 +11902,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11186,6 +11919,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11202,6 +11936,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11218,6 +11953,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11234,6 +11970,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11250,6 +11987,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Dynamics 365 P1"
+      ],
       "friendly": [
         "DYNAMICS 365 CUSTOMER ENGAGEMENT PLAN"
       ],
@@ -11268,6 +12008,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INSIDER_RISK"
       ],
@@ -11286,6 +12027,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11302,6 +12044,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11318,6 +12061,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_FP_PURCH_PROTECTION"
       ],
@@ -11336,6 +12080,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11352,6 +12097,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Business 8 vCPU 32 GB 256 GB"
       ],
@@ -11370,6 +12116,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11386,6 +12133,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11402,6 +12150,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11418,6 +12167,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Common Data Service"
       ],
@@ -11436,6 +12186,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11452,6 +12203,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11468,6 +12220,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Information Protection and Governance Analytics - Premium)",
         "Information Protection and Governance Analytics -Premium",
@@ -11488,6 +12241,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11504,6 +12258,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Intune for Education",
         "Microsoft Intune Plan 1 for Education"
@@ -11523,6 +12278,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "ONEDRIVE FOR BUSINESS BASIC",
         "OneDrive for business Basic"
@@ -11542,6 +12298,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11558,6 +12315,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "MICROSOFT 365 PHONE SYSTEM"
+      ],
       "friendly": [
         "MCOEV_GOV",
         "MICROSOFT 365 PHONE SYSTEM FOR GOVERNMENT"
@@ -11577,6 +12337,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11593,6 +12354,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Nucleus"
       ],
@@ -11611,6 +12373,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11627,6 +12390,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11643,6 +12407,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11659,6 +12424,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11675,6 +12441,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11691,6 +12458,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11707,6 +12475,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11723,6 +12492,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 4 vCPU 16 GB 128 GB"
       ],
@@ -11741,6 +12511,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11757,6 +12528,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Azure Active Directory"
       ],
@@ -11775,6 +12547,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11791,6 +12564,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Power Virtual Agents for Office 365 P3"
       ],
@@ -11809,6 +12583,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "PowerApps for Office 365 K1"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -11825,6 +12602,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Office Online for Education",
         "Office for the web (Education)"
@@ -11844,6 +12622,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11860,6 +12639,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT FORMS (PLAN E5)"
       ],
@@ -11878,6 +12658,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "INFO_GOVERNANCE"
       ],
@@ -11896,6 +12677,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11912,6 +12694,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11928,6 +12711,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11944,6 +12728,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11960,6 +12745,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -11976,6 +12762,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 8 vCPU 32 GB 128 GB"
       ],
@@ -11994,6 +12781,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12010,6 +12798,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12026,6 +12815,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12042,6 +12832,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SHAREPOINTSTORAGE_GOV"
       ],
@@ -12060,6 +12851,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12076,6 +12868,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Dynamics 365 for Marketing 50K Addnl Contacts"
       ],
@@ -12094,6 +12887,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12110,6 +12904,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12126,6 +12921,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "WINDOWS 10 ENTERPRISE (NEW)",
         "Windows 10 Enterprise (New)"
@@ -12147,6 +12943,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12163,6 +12960,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Entra ID Governance"
       ],
@@ -12181,6 +12979,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12197,6 +12996,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12213,6 +13013,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "OFFICE FOR THE WEB",
         "OFFICE ONLINE",
@@ -12234,6 +13035,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12250,6 +13052,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12266,6 +13069,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12282,6 +13086,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12298,6 +13103,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12314,6 +13120,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12330,6 +13137,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12346,6 +13154,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Teams Rooms Pro"
+      ],
       "friendly": [
         "Teams_Room_Pro"
       ],
@@ -12364,6 +13175,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYN365_FP_LOSS_PREVENTION"
       ],
@@ -12382,6 +13194,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12398,6 +13211,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12414,6 +13228,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12430,6 +13245,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12446,6 +13262,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12462,6 +13279,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12478,6 +13296,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12494,6 +13313,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Azure Active Directory Premium P2"
       ],
@@ -12512,6 +13332,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12528,6 +13349,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Information Protection for Office 365 – Premium",
         "MIP_S_CLP2"
@@ -12547,6 +13369,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EXCHANGE ONLINE (PLAN 2)"
       ],
@@ -12565,6 +13388,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12581,6 +13405,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12597,6 +13422,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12613,6 +13439,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12629,6 +13456,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12645,6 +13473,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12661,6 +13490,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12677,6 +13507,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "Office 365 Advanced Threat Protection (Plan 1)"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -12693,6 +13526,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12709,6 +13543,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12725,6 +13560,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12741,6 +13577,9 @@
   },
   {
     "aliases": {
+      "former": [
+        "MICROSOFT 365 PHONE SYSTEM VIRTUAL USER"
+      ],
       "friendly": [],
       "technical": []
     },
@@ -12757,6 +13596,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12773,6 +13613,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12789,6 +13630,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12805,6 +13647,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MCOMEETADV_GOV",
         "MICROSOFT 365 AUDIO CONFERENCING FOR GOVERNMENT"
@@ -12824,6 +13667,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Dynamics_365_for_Operations_Team_members"
       ],
@@ -12842,6 +13686,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12858,6 +13703,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12874,6 +13720,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Dynamics 365 for Operations Enterprise Edition - Sandbox Tier 4:Standard Performance Testing"
       ],
@@ -12892,6 +13739,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12908,6 +13756,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12924,6 +13773,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12940,6 +13790,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "DYNAMICS 365 HIRING FREE PLAN"
       ],
@@ -12960,6 +13811,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12976,6 +13828,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -12992,6 +13845,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Power Automate for Sales Pro"
       ],
@@ -13012,6 +13866,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT DYNAMICS CRM ONLINE PROFESSIONA"
       ],
@@ -13030,6 +13885,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SharePoint Plan 1G"
       ],
@@ -13048,6 +13904,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13064,6 +13921,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Windows 365 Shared Use 8 vCPU 32 GB 512 GB"
       ],
@@ -13082,6 +13940,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Flow for Project"
       ],
@@ -13100,6 +13959,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13116,6 +13976,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "PROJECT ONLINE DESKTOP CLIENT",
         "Project Client"
@@ -13135,6 +13996,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13151,6 +14013,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13167,6 +14030,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "MICROSOFT POWER BI INFORMATION SERVICES PLAN",
         "MICROSOFT POWER BI INFORMATION SERVICES PLAN 1"
@@ -13186,6 +14050,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "EXCHANGE ONLINE PLAN 1"
       ],
@@ -13204,6 +14069,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13220,6 +14086,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13236,6 +14103,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13252,6 +14120,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13268,6 +14137,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13284,6 +14154,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "COPILOT_STUDIO_IN_COPILOT_FOR_M365"
       ],
@@ -13302,6 +14173,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "SHAREPOINT_PROJECT"
       ],
@@ -13320,6 +14192,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13336,6 +14209,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },
@@ -13352,6 +14226,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [
         "Microsoft Workplace Analytics Insights Backend"
       ],
@@ -13370,6 +14245,7 @@
   },
   {
     "aliases": {
+      "former": [],
       "friendly": [],
       "technical": []
     },

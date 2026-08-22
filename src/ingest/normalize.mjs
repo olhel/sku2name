@@ -10,10 +10,57 @@ import { pickCanonical, collectAliases, resolvePlanNames } from './canonical-nam
 import { assignSlugs, emptyRegistry } from './slug-registry.mjs';
 
 /**
- * @param {object} merged output of mergeSources
- * @param {{registry?: object, firstSeen?: string|null}} [options]
+ * The client scorer matches on this form, so two names that squash alike are
+ * already interchangeable to a searcher and a second one earns nothing.
+ * Keep in step with squash() in src/client/search.js.
  */
-export function normalizeDataset(merged, { registry = emptyRegistry(), firstSeen = null } = {}) {
+const squashForSearch = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+/**
+ * Names Microsoft used for this GUID in the past and does not use now.
+ *
+ * Taken from every renaming event in the reconstructed history, of either
+ * kind. Whether a rename was editorial is the wrong question here: the only
+ * thing that matters is whether the old spelling is already reachable, and a
+ * retitling from ALL CAPS squashes to the same string the current name does,
+ * so it drops out on its own.
+ *
+ * The point is the paste. Somebody holding a 2022 contract for "Office 365
+ * Advanced Threat Protection (Plan 1)" gets nothing today, because Microsoft's
+ * reference carries only the current name and so do we.
+ */
+function formerNamesByGuid(history) {
+  const byGuid = new Map();
+  for (const event of history?.events || []) {
+    if (!event.from || !event.guid) continue;
+    if (!byGuid.has(event.guid)) byGuid.set(event.guid, new Set());
+    byGuid.get(event.guid).add(event.from);
+  }
+  return byGuid;
+}
+
+/** Former names that a searcher cannot already reach through a current one. */
+function unreachableFormerNames(formerNames, currentNames) {
+  const reachable = new Set(currentNames.filter(Boolean).map(squashForSearch));
+  const out = [];
+  for (const name of formerNames || []) {
+    const squashed = squashForSearch(name);
+    if (!squashed || reachable.has(squashed)) continue;
+    reachable.add(squashed);
+    out.push(name);
+  }
+  return out.sort(byCodeUnit);
+}
+
+/**
+ * @param {object} merged output of mergeSources
+ * @param {{registry?: object, firstSeen?: string|null, history?: object|null}} [options]
+ */
+export function normalizeDataset(
+  merged,
+  { registry = emptyRegistry(), firstSeen = null, history = null } = {}
+) {
+  const formerByGuid = formerNamesByGuid(history);
   const planObservationsById = groupBy(merged.planObservations, 'planId');
 
   // --- service plans -------------------------------------------------------
@@ -108,6 +155,25 @@ export function normalizeDataset(merged, { registry = emptyRegistry(), firstSeen
       resolved: planRecords.has(member.planId),
     })),
   }));
+
+  // Former names last, once the canonical name and the current aliases are
+  // settled, since reachability is judged against both.
+  for (const sku of skuRecords) {
+    sku.aliases.former = unreachableFormerNames(formerByGuid.get(sku.skuId), [
+      sku.productName,
+      sku.stringId,
+      ...sku.aliases.productName,
+      ...sku.aliases.stringId,
+    ]);
+  }
+  for (const plan of planRecords.values()) {
+    plan.aliases.former = unreachableFormerNames(formerByGuid.get(plan.planId), [
+      plan.friendlyName,
+      plan.technicalName,
+      ...(plan.aliases.friendly || []),
+      ...(plan.aliases.technical || []),
+    ]);
+  }
 
   const skus = [...skuRecords].sort((a, b) => byCodeUnit(a.skuId, b.skuId));
   const servicePlans = [...planRecords.values()].sort((a, b) => byCodeUnit(a.planId, b.planId));

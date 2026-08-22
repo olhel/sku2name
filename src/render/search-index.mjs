@@ -27,7 +27,15 @@ export function buildSearchIndexes({ skus, servicePlans, reverse }) {
     sku.n.push(record.productName === record.stringId ? '' : record.productName || '');
     sku.s.push(record.slug);
     sku.c.push(record.servicePlanIds.length);
-    const aliases = [...(record.aliases?.productName || []), ...(record.aliases?.stringId || [])];
+    // Former names sit in the same alias list as the current alternate
+    // spellings, because to the scorer they are the same thing: another string
+    // that should reach this page. Someone pasting a name out of a 2022
+    // contract gets nothing without them.
+    const aliases = [
+      ...(record.aliases?.productName || []),
+      ...(record.aliases?.stringId || []),
+      ...(record.aliases?.former || []),
+    ];
     if (aliases.length) sku.a[index] = aliases;
   });
 
@@ -37,7 +45,11 @@ export function buildSearchIndexes({ skus, servicePlans, reverse }) {
     plan.n.push(heading === record.technicalName ? '' : heading || '');
     plan.s.push(record.slug);
     plan.c.push((reverse.get(record.planId) || []).length);
-    const aliases = [...(record.aliases?.friendly || []), ...(record.aliases?.technical || [])];
+    const aliases = [
+      ...(record.aliases?.friendly || []),
+      ...(record.aliases?.technical || []),
+      ...(record.aliases?.former || []),
+    ];
     if (aliases.length) plan.a[index] = aliases;
   });
 

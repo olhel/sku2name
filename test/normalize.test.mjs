@@ -93,3 +93,74 @@ test('no service plan ever reaches the renderer without a name', () => {
     );
   }
 });
+
+/* ---------- former names, reconstructed from Microsoft's git history ---------- */
+
+const history = (events) => ({ schemaVersion: 1, trackedFrom: '2021-03-17', firstSeen: {}, events });
+
+test('a name Microsoft no longer uses becomes a searchable alias', () => {
+  // The whole point. Somebody holding a 2022 contract for the old name gets
+  // nothing today, because Microsoft's reference carries only the current one.
+  const out = normalizeDataset(merged([observation(REAL_PLAN, 'REAL_PLAN', 'Real Plan')]), {
+    history: history([
+      { date: '2021-05-21', type: 'sku-renamed', guid: SKU_GUID, from: 'Office 365 Advanced Threat Protection', to: 'Shared Product' },
+    ]),
+  });
+  assert.deepEqual(out.skus[0].aliases.former, ['Office 365 Advanced Threat Protection']);
+});
+
+test('a former name the scorer can already reach is not shipped twice', () => {
+  // The client squashes to [a-z0-9] before matching, so an ALL CAPS retitling
+  // is already reachable through the current name and would be pure index
+  // weight. 134 of the 241 renames in the history are of exactly this kind.
+  const out = normalizeDataset(merged([observation(REAL_PLAN, 'REAL_PLAN', 'Real Plan')]), {
+    history: history([
+      { date: '2022-09-01', type: 'sku-retitled', guid: SKU_GUID, from: 'SHARED PRODUCT', to: 'Shared Product' },
+      { date: '2022-09-01', type: 'sku-retitled', guid: SKU_GUID, from: 'shared-product', to: 'Shared Product' },
+    ]),
+  });
+  assert.deepEqual(out.skus[0].aliases.former, [], 'both squash to the current name');
+});
+
+test('the filter is by reachability, not by event type', () => {
+  // A "retitled" event can still carry an unreachable spelling, and a
+  // "renamed" one can be redundant. Judging on the squashed form gets both
+  // right without trusting the classification.
+  const out = normalizeDataset(merged([observation(REAL_PLAN, 'REAL_PLAN', 'Real Plan')]), {
+    history: history([
+      { date: '2021-01-01', type: 'sku-retitled', guid: SKU_GUID, from: 'Shared Producto', to: 'Shared Product' },
+      { date: '2021-02-01', type: 'sku-renamed', guid: SKU_GUID, from: 'Shared  Product', to: 'Shared Product' },
+    ]),
+  });
+  assert.deepEqual(out.skus[0].aliases.former, ['Shared Producto']);
+});
+
+test('a plan picks up its former names too', () => {
+  const out = normalizeDataset(merged([observation(REAL_PLAN, 'REAL_PLAN', 'Real Plan')]), {
+    history: history([
+      { date: '2021-05-21', type: 'plan-renamed', guid: REAL_PLAN, from: 'Ye Olde Plan', to: 'Real Plan' },
+    ]),
+  });
+  const plan = out.servicePlans.find((p) => p.planId === REAL_PLAN);
+  assert.deepEqual(plan.aliases.former, ['Ye Olde Plan']);
+});
+
+test('a GUID renamed repeatedly keeps every distinct spelling, sorted', () => {
+  // Microsoft flip-flopped several names across 2021, so the same GUID can
+  // carry more than one dead spelling and the order must not depend on event
+  // order.
+  const out = normalizeDataset(merged([observation(REAL_PLAN, 'REAL_PLAN', 'Real Plan')]), {
+    history: history([
+      { date: '2021-05-21', type: 'sku-renamed', guid: SKU_GUID, from: 'Zebra Name', to: 'Shared Product' },
+      { date: '2021-06-21', type: 'sku-renamed', guid: SKU_GUID, from: 'Alpha Name', to: 'Shared Product' },
+      { date: '2021-07-21', type: 'sku-renamed', guid: SKU_GUID, from: 'Zebra Name', to: 'Shared Product' },
+    ]),
+  });
+  assert.deepEqual(out.skus[0].aliases.former, ['Alpha Name', 'Zebra Name']);
+});
+
+test('no history at all is fine, the field is simply empty', () => {
+  const out = normalizeDataset(merged([observation(REAL_PLAN, 'REAL_PLAN', 'Real Plan')]));
+  assert.deepEqual(out.skus[0].aliases.former, []);
+  assert.deepEqual(out.servicePlans[0].aliases.former, []);
+});
