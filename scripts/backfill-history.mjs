@@ -47,18 +47,24 @@ import { fileURLToPath } from 'node:url';
 
 import { SOURCES } from '../src/ingest/fetch-source.mjs';
 import { parseMarkdownSource } from '../src/ingest/parse-markdown.mjs';
-import { pickCanonical } from '../src/ingest/canonical-names.mjs';
 import { stableStringify } from '../src/lib/stable-json.mjs';
-import { hashValue } from '../src/lib/hash.mjs';
 import { byCodeUnit } from '../src/lib/sort.mjs';
+// Shared with scripts/ingest.mjs so the replayed past and the appended future
+// agree exactly about what counts as an event. See src/ingest/history.mjs.
+import {
+  HISTORY_SCHEMA_VERSION,
+  snapshotOfParsed,
+  diffSnapshots,
+  datasetSignature,
+  isCosmeticRename,
+  storeSnapshot,
+} from '../src/ingest/history.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = join(ROOT, 'tmp', 'history-cache');
 const OUT = join(ROOT, 'data', 'history.json');
 const SOURCE = SOURCES.markdown;
 const UA = 'sku2name-backfill (+https://sku2name.com)';
-
-export const HISTORY_SCHEMA_VERSION = 1;
 
 /* ------------------------------------------------------------ the git side */
 
@@ -103,119 +109,12 @@ async function revisionText(sha, { fetchImpl = fetch } = {}) {
 
 /* ---------------------------------------------------------- the data side */
 
-/**
- * One revision reduced to what a changelog cares about.
- *
- * Names go through pickCanonical so each revision is judged exactly as the
- * live site would judge it, rather than by whichever spelling happened to sit
- * first in the table that day.
- */
+/** Parse one revision of the markdown, then reduce it the shared way. */
 export function snapshotOf(markdown) {
-  const parsed = parseMarkdownSource(markdown);
-  const skus = new Map();
-  for (const sku of parsed.skus) {
-    skus.set(sku.skuId, {
-      id: pickCanonical(sku.stringIds, { kind: 'technical' }),
-      name: pickCanonical(sku.productNames, { kind: 'product' }),
-    });
-  }
-  // A plan's friendly name is observed once per SKU that includes it, and the
-  // spellings disagree, so the same canonical rule the live site uses decides
-  // which one this revision counts as. Taking the first observation instead
-  // would invent renames every time the table order changed.
-  const planNames = new Map();
-  for (const observation of parsed.planObservations || []) {
-    if (!planNames.has(observation.planId)) planNames.set(observation.planId, { technical: [], friendly: [] });
-    const entry = planNames.get(observation.planId);
-    if (observation.technicalName) entry.technical.push({ name: observation.technicalName, count: 1 });
-    if (observation.friendlyName) entry.friendly.push({ name: observation.friendlyName, count: 1 });
-  }
-  const plans = new Map();
-  for (const [planId, names] of planNames) {
-    plans.set(planId, {
-      id: pickCanonical(names.technical, { kind: 'technical' }),
-      name: pickCanonical(names.friendly, { kind: 'friendly' }),
-    });
-  }
-  return { skus, plans };
+  return snapshotOfParsed(parseMarkdownSource(markdown));
 }
 
-/**
- * True when two names differ only in ways no reader would call a rename.
- * Case, dash style and whitespace runs are all editorial.
- */
-export function isCosmeticRename(before, after) {
-  const squash = (value) =>
-    String(value ?? '')
-      .toLowerCase()
-      .replace(/[‐-―]/g, '-')
-      .replace(/\s+/g, ' ')
-      .trim();
-  return squash(before) === squash(after);
-}
-
-/**
- * Events between two consecutive distinct revisions.
- *
- * Identity is the GUID throughout, which is the only reason the reclassified
- * case is visible at all: a GUID leaving the SKU table and turning up in the
- * plan table is one event, not an unrelated removal and addition.
- */
-export function diffSnapshots(before, after, date) {
-  const events = [];
-  const add = (type, guid, extra = {}) => events.push({ date, type, guid, ...extra });
-
-  for (const [guid, sku] of after.skus) {
-    if (before.skus.has(guid)) continue;
-    if (before.plans.has(guid) && !after.plans.has(guid)) {
-      add('sku-from-plan', guid, { id: sku.id, name: sku.name });
-    } else {
-      add('sku-added', guid, { id: sku.id, name: sku.name });
-    }
-  }
-  for (const [guid, sku] of before.skus) {
-    if (after.skus.has(guid)) continue;
-    if (after.plans.has(guid)) add('sku-to-plan', guid, { id: sku.id, name: sku.name });
-    else add('sku-removed', guid, { id: sku.id, name: sku.name });
-  }
-  for (const [guid, sku] of after.skus) {
-    const was = before.skus.get(guid);
-    if (!was || was.name === sku.name) continue;
-    add(isCosmeticRename(was.name, sku.name) ? 'sku-retitled' : 'sku-renamed', guid, {
-      id: sku.id,
-      from: was.name,
-      to: sku.name,
-    });
-  }
-  for (const [guid, plan] of after.plans) {
-    if (!before.plans.has(guid) && !before.skus.has(guid)) {
-      add('plan-added', guid, { id: plan.id, name: plan.name });
-    }
-  }
-  for (const [guid, plan] of before.plans) {
-    if (!after.plans.has(guid) && !after.skus.has(guid)) {
-      add('plan-removed', guid, { id: plan.id, name: plan.name });
-    }
-  }
-  for (const [guid, plan] of after.plans) {
-    const was = before.plans.get(guid);
-    if (!was || !was.name || !plan.name || was.name === plan.name) continue;
-    add(isCosmeticRename(was.name, plan.name) ? 'plan-retitled' : 'plan-renamed', guid, {
-      id: plan.id,
-      from: was.name,
-      to: plan.name,
-    });
-  }
-  return events;
-}
-
-/** Stable identity of a revision's licensing content, for collapsing no-ops. */
-export function datasetSignature(snapshot) {
-  return hashValue({
-    skus: [...snapshot.skus.entries()].sort((a, b) => byCodeUnit(a[0], b[0])),
-    plans: [...snapshot.plans.entries()].sort((a, b) => byCodeUnit(a[0], b[0])),
-  });
-}
+export { diffSnapshots, isCosmeticRename, datasetSignature };
 
 /* ---------------------------------------------------------------- the run */
 
@@ -301,13 +200,19 @@ async function main() {
     // consumer detects that case with firstSeen[guid] === trackedFrom.
     trackedFrom,
     revisions: { seen: commits.length, distinct, unparseable: skipped.length },
+    // The state the next scheduled refresh diffs against, so the forward path
+    // continues from exactly where the replay stopped.
+    lastSnapshot: previous ? storeSnapshot(previous) : null,
     firstSeen: Object.fromEntries([...firstSeen.entries()].sort((a, b) => byCodeUnit(a[0], b[0]))),
     events,
   };
 
   await mkdir(dirname(OUT), { recursive: true });
   const temp = `${OUT}.tmp`;
-  await writeFile(temp, `${stableStringify(payload)}\n`, 'utf8');
+  // stableStringify already ends with a newline, which is how ingest writes
+  // every other data file. An extra one here left the two writers disagreeing
+  // by a single byte on an otherwise identical history.
+  await writeFile(temp, stableStringify(payload), 'utf8');
   await rename(temp, OUT);
   process.stdout.write(`\nWrote ${OUT}\n`);
 }

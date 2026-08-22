@@ -21,6 +21,7 @@ import { parseCsvSource } from '../src/ingest/parse-csv.mjs';
 import { parseMarkdownSource } from '../src/ingest/parse-markdown.mjs';
 import { mergeSources } from '../src/ingest/merge-sources.mjs';
 import { normalizeDataset } from '../src/ingest/normalize.mjs';
+import { snapshotOfParsed, loadSnapshot, appendHistory } from '../src/ingest/history.mjs';
 import { validate, formatReport } from '../src/ingest/validate.mjs';
 import { emptyRegistry } from '../src/ingest/slug-registry.mjs';
 import { stableStringify } from '../src/lib/stable-json.mjs';
@@ -182,6 +183,30 @@ async function main() {
   await writeAtomic(join(DATA_DIR, 'incompatibility-groups.json'), stableStringify(dataset.incompatibilityGroups));
   await writeAtomic(join(DATA_DIR, 'slug-registry.json'), stableStringify(dataset.slugRegistry));
   await writeAtomic(join(DATA_DIR, 'source-meta.json'), stableStringify(sourceMeta));
+
+  // Extend the changelog. Without this /changes/ would freeze on the day the
+  // backfill ran while still looking live, which is worse than not having it.
+  //
+  // Diffed from the MARKDOWN parse, not from the merged dataset, because the
+  // backfill could only ever see the markdown and the two must agree. Diffing
+  // the merge against a markdown-derived past would report a rename for every
+  // entity Microsoft's two files spell differently, all on one day.
+  //
+  // Skipped when the markdown is unavailable: a CSV-only run has nothing to
+  // compare, and inventing events from a half-present dataset would record
+  // hundreds of removals that never happened.
+  if (markdown) {
+    const snapshot = snapshotOfParsed(markdown);
+    const nextHistory = appendHistory(
+      history,
+      snapshot,
+      loadSnapshot(history?.lastSnapshot),
+      started.slice(0, 10)
+    );
+    const added = nextHistory.events.length - (history?.events?.length || 0);
+    await writeAtomic(join(DATA_DIR, 'history.json'), stableStringify(nextHistory));
+    if (added) console.log(`  history  ${added} new event${added === 1 ? '' : 's'}`);
+  }
 
   // MIT requires the upstream notice to travel with substantial portions of
   // the work. Regenerated here so its sync date always matches the dataset.
