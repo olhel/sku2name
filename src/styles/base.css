@@ -565,6 +565,15 @@ a.chip:hover {
   border-color: var(--border-strong);
   color: var(--text);
 }
+/* Why a result matched a string that is nowhere in its current name. Muted,
+   because it is an explanation rather than the answer, and it appears on only
+   84 of 1,417 entities so it never becomes the texture of the list. */
+.opt-former {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
 .chip-retired {
   background: var(--warn-wash);
   color: var(--warn-ink);

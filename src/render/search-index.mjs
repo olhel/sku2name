@@ -16,9 +16,22 @@ export const GUID_PREFIX_LENGTH = 16;
 /**
  * @returns {{main: string, guid: string, stats: object}}
  */
+/** Former names split into the ones worth showing and the ones only worth matching. */
+function splitFormer(renamedFrom) {
+  const shown = [];
+  const hidden = [];
+  for (const entry of renamedFrom || []) {
+    if (!entry?.name) continue;
+    (entry.likelyTypo ? hidden : shown).push(entry.name);
+  }
+  return [shown, hidden];
+}
+
 export function buildSearchIndexes({ skus, servicePlans, reverse }) {
-  const sku = { id: [], n: [], s: [], c: [], a: {} };
-  const plan = { id: [], n: [], s: [], c: [], a: {} };
+  // `a` is matched but never shown. `f` is matched AND shown, so a result can
+  // explain why it matched a string that is nowhere in its current name.
+  const sku = { id: [], n: [], s: [], c: [], a: {}, f: {} };
+  const plan = { id: [], n: [], s: [], c: [], a: {}, f: {} };
 
   skus.forEach((record, index) => {
     sku.id.push(record.stringId || '');
@@ -27,16 +40,16 @@ export function buildSearchIndexes({ skus, servicePlans, reverse }) {
     sku.n.push(record.productName === record.stringId ? '' : record.productName || '');
     sku.s.push(record.slug);
     sku.c.push(record.servicePlanIds.length);
-    // Former names sit in the same alias list as the current alternate
-    // spellings, because to the scorer they are the same thing: another string
-    // that should reach this page. Someone pasting a name out of a 2022
-    // contract gets nothing without them.
+    // A former name Microsoft mistyped stays matchable, because somebody may
+    // have copied it, but it is never displayed as a name the product had.
+    const [shownFormer, hiddenFormer] = splitFormer(record.renamedFrom);
     const aliases = [
       ...(record.aliases?.productName || []),
       ...(record.aliases?.stringId || []),
-      ...(record.renamedFrom || []).map((entry) => entry.name),
+      ...hiddenFormer,
     ];
     if (aliases.length) sku.a[index] = aliases;
+    if (shownFormer.length) sku.f[index] = shownFormer;
   });
 
   servicePlans.forEach((record, index) => {
@@ -45,12 +58,14 @@ export function buildSearchIndexes({ skus, servicePlans, reverse }) {
     plan.n.push(heading === record.technicalName ? '' : heading || '');
     plan.s.push(record.slug);
     plan.c.push((reverse.get(record.planId) || []).length);
+    const [shownFormer, hiddenFormer] = splitFormer(record.renamedFrom);
     const aliases = [
       ...(record.aliases?.friendly || []),
       ...(record.aliases?.technical || []),
-      ...(record.renamedFrom || []).map((entry) => entry.name),
+      ...hiddenFormer,
     ];
     if (aliases.length) plan.a[index] = aliases;
+    if (shownFormer.length) plan.f[index] = shownFormer;
   });
 
   const main = compactStringify({ v: 1, sku, sp: plan });

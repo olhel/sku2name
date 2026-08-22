@@ -76,16 +76,21 @@ if (input) {
         // case is encoded without shipping a duplicate string.
         const name = block.n[i] || id;
         const aliases = block.a[i] || [];
+        // Names Microsoft has replaced. They match exactly like any other
+        // alias, and they are also kept as text so a result can say why it
+        // matched a string that appears nowhere in its current name.
+        const former = block.f[i] || [];
         out.push({
           kind,
           id,
           name,
+          former,
           href: prefix + block.s[i],
           count: block.c[i],
           idSq: squash(id),
           nameSq: squash(name),
           toks: tokens(name),
-          aliasSq: aliases.map(squash),
+          aliasSq: aliases.concat(former).map(squash),
         });
       }
     }
@@ -280,11 +285,14 @@ if (input) {
         const badge = entry.kind === 'sku' ? 'SKU' : 'PLAN';
         const reading = entry.kind === 'sku' ? 'License SKU' : 'Service plan';
         const meta = entry.kind === 'sku' ? `${entry.count} plans` : `in ${entry.count} SKUs`;
+        const former = entry.former.length
+          ? `<span class="opt-former">formerly ${escapeHtml(entry.former.join(', '))}</span>`
+          : '';
         return `<li class="result">
   <a href="${escapeAttr(entry.href)}">
     <span class="opt-badge" aria-hidden="true">${badge}</span>
     <span class="opt-main">
-      <span class="opt-name">${escapeHtml(entry.name)}</span>
+      <span class="opt-name">${escapeHtml(entry.name)}</span>${former}
       <span class="opt-tech">${escapeHtml(entry.id)}</span>
     </span>
     <span class="opt-meta">${escapeHtml(meta)}</span>
