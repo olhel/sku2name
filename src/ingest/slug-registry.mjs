@@ -44,6 +44,22 @@ export class SlugChurnError extends Error {
 }
 
 /**
+ * What the entity was called when we last saw it upstream.
+ *
+ * Stored on every entry, refreshed on every run, so that the moment something
+ * disappears from Microsoft's files its identity is already recorded. There is
+ * nowhere else to recover it from: the entity is gone from the dataset, and the
+ * build reads no git history.
+ */
+function lastKnownOf(entity) {
+  if (!entity) return null;
+  const name = entity.disambiguator || entity.base || null;
+  const technical = entity.base || null;
+  if (!name && !technical) return null;
+  return { name, technical };
+}
+
+/**
  * Assign slugs to entities of one kind.
  *
  * @param {Array<{guid: string, base: string, disambiguator?: string}>} entities
@@ -84,9 +100,11 @@ export function assignSlugs(entities, registry, kind, { firstSeen = null } = {})
     const incumbent = entries[entity.guid];
     if (incumbent) {
       assignments.set(entity.guid, incumbent.slug);
-      if (incumbent.retired) {
-        entries[entity.guid] = { ...incumbent, retired: false, retiredOn: null };
-      }
+      entries[entity.guid] = {
+        ...incumbent,
+        ...(incumbent.retired ? { retired: false, retiredOn: null, retiredReason: null } : null),
+        lastKnown: lastKnownOf(entity),
+      };
     } else {
       newcomers.push(entity);
     }
@@ -106,7 +124,7 @@ export function assignSlugs(entities, registry, kind, { firstSeen = null } = {})
     const baseIsFree = !taken.has(base);
 
     if (contenders.length === 1 && baseIsFree) {
-      claim(contenders[0].guid, base);
+      claim(contenders[0], base);
       continue;
     }
 
@@ -120,7 +138,7 @@ export function assignSlugs(entities, registry, kind, { firstSeen = null } = {})
     // than ending up with an inconsistent mix.
     const useNames = disambiguatorsAreDistinct(contenders, base, taken);
     for (const entity of contenders) {
-      claim(entity.guid, mintSuffixed(entity, base, taken, useNames));
+      claim(entity, mintSuffixed(entity, base, taken, useNames));
     }
 
     if (contenders.length > 1 && baseIsFree) {
@@ -130,20 +148,36 @@ export function assignSlugs(entities, registry, kind, { firstSeen = null } = {})
     }
   }
 
-  function claim(guid, slug) {
+  function claim(entity, slug) {
+    const guid = entity.guid;
     taken.set(slug, guid);
     assignments.set(guid, slug);
-    entries[guid] = { slug, firstSeen, retired: false };
+    entries[guid] = { slug, firstSeen, retired: false, lastKnown: lastKnownOf(entity) };
     minted.push({ guid, slug });
   }
 
   // Retire anything in the registry that is no longer present upstream. The
   // slug stays reserved so it can 301 or serve a tombstone rather than 404.
+  //
+  // lastKnown is carried forward untouched. It is the only record of what the
+  // entity was, because by definition it is no longer in the dataset, and a
+  // tombstone that cannot name what it is commemorating is not worth serving.
   const present = new Set(entities.map((entity) => entity.guid));
   const retired = [];
   for (const [guid, record] of Object.entries(entries)) {
     if (present.has(guid) || record.retired) continue;
-    entries[guid] = { ...record, retired: true, retiredOn: firstSeen };
+    entries[guid] = {
+      ...record,
+      retired: true,
+      retiredOn: firstSeen,
+      // Why it went, because the two cases must not be conflated. Vanishing
+      // from Microsoft's files is the normal one and is all this code can
+      // detect. A "correction" is set by hand when we withdraw something that
+      // was never real, such as the phantom service plan a stray GUID in the
+      // friendly-names column invented; claiming Microsoft retired that would
+      // be a lie about Microsoft's data.
+      retiredReason: record.retiredReason || 'absent-upstream',
+    };
     retired.push({ guid, slug: record.slug });
   }
 

@@ -1,8 +1,8 @@
 // Browse, about, data, 404, disambiguation and GUID-not-found pages.
 
-import { html, raw } from '../lib/html.mjs';
+import { html, raw, esc } from '../lib/html.mjs';
 import { renderPage, canonical, buildTitle, formatDate, formatNumber, SITE } from './layout.mjs';
-import { breadcrumb, ctaCard } from './components.mjs';
+import { breadcrumb, ctaCard, summaryRow, provenance } from './components.mjs';
 import { UPSTREAM_LICENSE } from './attribution.mjs';
 
 const common = (meta) => ({
@@ -115,6 +115,77 @@ export function renderDisambiguationPage({ slug, kind, entries, meta, assets }) 
   return renderPage({
     title: buildTitle(`${slug.toUpperCase()} matches ${entries.length} ${isSku ? 'products' : 'plans'}`),
     description: `Microsoft uses the identifier ${slug.toUpperCase()} for ${entries.length} different ${isSku ? 'license SKUs' : 'service plans'}, each with a different GUID. Compare them and open the one you hold.`,
+    path,
+    body,
+    assets,
+    ...common(meta),
+  });
+}
+
+/* -------------------------------------------------------------- tombstone */
+
+/**
+ * The page for something Microsoft used to publish and no longer does.
+ *
+ * It exists because deleting the page instead is the wrong answer twice over.
+ * A retired SKU keeps turning up for years in Graph exports, old licence
+ * agreements and half-migrated tenants, so "what was MCOSMS2" stays a real
+ * question long after Microsoft stops answering it, and we are then the only
+ * source left. And the URL has been indexed and linked; 404ing it throws that
+ * away for a page we can still fill honestly.
+ *
+ * Served as 200, not 410. The content is genuine and answers the query, so
+ * telling search engines to forget it would destroy the only reason the page
+ * is worth keeping.
+ *
+ * Only rendered for entities that actually vanished from Microsoft's files.
+ * Where we withdrew something of our own making, retiredReason is "correction"
+ * and no page is built, because a tombstone is a claim about Microsoft's data.
+ */
+export function renderTombstonePage({ kind, slug, guid, lastKnown, retiredOn, firstSeen, meta, assets }) {
+  const isSku = kind === 'sku';
+  const path = `/${isSku ? 'sku' : 'service-plan'}/${slug}`;
+  const noun = isSku ? 'SKU' : 'service plan';
+  const name = lastKnown?.name || lastKnown?.technical || slug.toUpperCase();
+  const technical = lastKnown?.technical || null;
+  const removed = formatDate(retiredOn);
+
+  const body = html`${breadcrumb([
+    { href: '/', label: 'Home' },
+    { href: isSku ? '/browse/skus/' : '/browse/service-plans/', label: isSku ? 'SKUs' : 'Service plans' },
+    { label: name },
+  ])}
+    <h1>${name}</h1>
+    <p class="lede">
+      Microsoft removed this ${noun} from its licensing reference${removed ? raw(` on <time datetime="${esc(retiredOn)}">${esc(removed)}</time>`) : ''}.
+      It is no longer in the published data, so the details below are the last ones Microsoft gave.
+    </p>
+    <dl class="summary card">
+      ${technical ? summaryRow({ label: isSku ? 'SKU part number' : 'Service plan name', value: technical, copyId: 'tomb-technical' }) : ''}
+      ${summaryRow({ label: isSku ? 'SKU GUID' : 'Service plan GUID', value: guid, copyId: 'tomb-guid' })}
+      ${firstSeen ? summaryRow({ label: 'First recorded here', value: formatDate(firstSeen), plain: true }) : ''}
+      ${removed ? summaryRow({ label: 'Removed by Microsoft', value: removed, plain: true }) : ''}
+    </dl>
+    ${provenance(meta)}
+
+    <h2 class="section-head">What this means</h2>
+    <ul class="plain-list">
+      <li>The GUID above is still valid as an identifier. Microsoft does not reuse GUIDs, so anything holding it still refers to this ${noun}.</li>
+      <li>A tenant assigned this ${noun} before it was withdrawn may still show it in Microsoft Graph or a licence report.</li>
+      <li>Microsoft publishes no replacement mapping, so what to move to is not something this page can tell you.</li>
+      <li>This page is kept at its original address so the identifier still resolves. It is not in the browse lists, because it is not current.</li>
+    </ul>
+    <span id="tomb-technical-label" hidden>Copy ${isSku ? 'SKU part number' : 'service plan name'}</span>
+    <span id="tomb-guid-label" hidden>Copy GUID</span>
+    ${ctaCard()}`;
+
+  return renderPage({
+    // "Retired" leads, because buildTitle truncates the tail and the last
+    // known name alone can fill the whole 60-character budget. Appended, the
+    // one word that stops someone acting on a SKU that no longer exists is
+    // the first thing cut.
+    title: buildTitle(`Retired: ${name}`),
+    description: `${name}${technical ? ` (${technical})` : ''} was a Microsoft 365 ${noun} that Microsoft removed from its licensing reference${removed ? ` on ${removed}` : ''}. Its GUID and identifiers are recorded here.`,
     path,
     body,
     assets,

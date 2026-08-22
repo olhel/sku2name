@@ -31,6 +31,7 @@ import { renderHomePage } from '../src/render/page-home.mjs';
 import {
   renderBrowsePage,
   renderDisambiguationPage,
+  renderTombstonePage,
   renderAboutPage,
   renderDataPage,
   renderLlmPage,
@@ -196,6 +197,37 @@ async function main() {
     }
   }
 
+  // --- tombstones --------------------------------------------------------
+  // Entities Microsoft has withdrawn. Their slugs stay reserved forever, so
+  // without this the URL 404s and both the indexed page and the answer to
+  // "what was this" are lost. Only "absent-upstream" qualifies: a "correction"
+  // is something we withdrew ourselves, and a page claiming Microsoft retired
+  // it would be false. lastKnown is required because a tombstone that cannot
+  // name what it commemorates is not worth serving.
+  const tombstonePaths = [];
+  for (const kind of ['sku', 'servicePlan']) {
+    const entries = Object.entries(slugRegistry[kind] || {})
+      .filter(([, record]) => record.retired && record.retiredReason === 'absent-upstream' && record.lastKnown)
+      .sort(([a], [b]) => byCodeUnit(a, b));
+
+    for (const [guid, record] of entries) {
+      const html = renderTombstonePage({
+        kind,
+        slug: record.slug,
+        guid,
+        lastKnown: record.lastKnown,
+        retiredOn: record.retiredOn,
+        firstSeen: record.firstSeen,
+        meta,
+        assets,
+      });
+      const path = `/${kind === 'sku' ? 'sku' : 'service-plan'}/${record.slug}`;
+      tombstonePaths.push({ path, guid });
+      await emit(`${path.slice(1)}.html`, html);
+      pages.push({ path, html });
+    }
+  }
+
   // --- browse ------------------------------------------------------------
   const skuItems = skus
     .map((sku) => ({
@@ -258,10 +290,10 @@ async function main() {
   await emit('data/source-meta.json', stableStringify(meta));
   // MIT requires the notice to travel with substantial portions of the work.
   await emit('data/NOTICE.txt', renderNoticeText({ syncedLabel: formatDate(meta.document?.lastUpdated) }));
-  await emit('data/id-map.json', compactStringify(buildIdMap({ skus, servicePlans })));
+  await emit('data/id-map.json', compactStringify(buildIdMap({ skus, servicePlans, tombstonePaths })));
 
   const canonicalPaths = pages.map((page) => page.path);
-  for (const [name, xml] of Object.entries(renderSitemaps({ skus, servicePlans, meta, extraPaths: ['/', '/browse/skus/', '/browse/service-plans/', '/about/', '/data/', '/llm/', ...disambiguationPaths] }))) {
+  for (const [name, xml] of Object.entries(renderSitemaps({ skus, servicePlans, meta, extraPaths: ['/', '/browse/skus/', '/browse/service-plans/', '/about/', '/data/', '/llm/', ...disambiguationPaths, ...tombstonePaths.map((t) => t.path)] }))) {
     await emit(name, xml);
   }
   await emit('robots.txt', renderRobots());
@@ -283,7 +315,7 @@ async function emitPage(path, html, pages, filename = null) {
  * guid -> canonical path, consumed by the Express /id/:guid route.
  * Aliases and String IDs resolve too, so /id/EXCHANGE_S_ENTERPRISE works.
  */
-function buildIdMap({ skus, servicePlans }) {
+function buildIdMap({ skus, servicePlans, tombstonePaths = [] }) {
   const guid = {};
   const alias = {};
   const key = (value) => String(value).toLowerCase().replace(/[\s_-]+/g, '');
@@ -300,6 +332,9 @@ function buildIdMap({ skus, servicePlans }) {
     if (plan.technicalName) alias[key(plan.technicalName)] = path;
     for (const name of plan.aliases?.technical || []) alias[key(name)] = path;
   }
+  // Retired GUIDs resolve to their tombstone. Someone pasting a GUID out of
+  // an old Graph export is exactly who that page is for.
+  for (const entry of tombstonePaths) guid[entry.guid] = entry.path;
   return { guid, alias };
 }
 
