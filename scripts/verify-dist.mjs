@@ -179,6 +179,30 @@ async function main() {
     if (!url.startsWith('https://')) fail(`sitemap entry is not absolute: ${url}`);
   }
 
+  // Every lastmod has to be a date. A refactor once passed the accessor
+  // function itself into the template instead of calling it, and every entry
+  // shipped with a stringified arrow function inside <lastmod>. The URL counts
+  // were all still correct, so nothing here noticed.
+  //
+  // The distinct count matters too. One date across all 1,433 entries is the
+  // failure mode the build plan warned about: it says every page changed
+  // today, every sync, and teaches Google the signal is worthless.
+  for (const name of ['sitemap-pages.xml', 'sitemap-skus.xml', 'sitemap-plans.xml', 'sitemap.xml']) {
+    const xml = await readFile(join(DIST, name), 'utf8');
+    const dates = [];
+    for (const match of xml.matchAll(/<lastmod>([^<]*)<\/lastmod>/g)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(match[1])) {
+        fail(`${name} has a lastmod that is not a date: ${JSON.stringify(match[1].slice(0, 60))}`);
+      }
+      dates.push(match[1]);
+    }
+    // Per file, not across all of them: one collapsed sitemap hides inside a
+    // global count of the other two.
+    if (dates.length > 100 && new Set(dates).size < 10) {
+      fail(`${name} uses only ${new Set(dates).size} distinct lastmod across ${dates.length} entries`);
+    }
+  }
+
   // Byte budgets against the compressed bytes that actually ship.
   for (const file of files) {
     const path = rel(file);

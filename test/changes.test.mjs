@@ -256,3 +256,60 @@ test('a quiet year says nothing rather than advertising zero', async () => {
     assert.match(page, /synced 19 Aug 2026/, 'the sync line still renders');
   }
 });
+
+/* ---------- sitemap lastmod ---------- */
+
+test('each URL gets the date it last actually changed', async () => {
+  const { renderSitemaps } = await import('../src/render/sitemap.mjs');
+  const out = renderSitemaps({
+    skus: [{ stringId: 'A', slug: 'a' }, { stringId: 'B', slug: 'b' }],
+    servicePlans: [],
+    meta: { document: { lastUpdated: '2026-08-19' } },
+    extraPaths: ['/changes/2021/'],
+    lastmodByPath: new Map([['/sku/a', '2021-03-17'], ['/changes/2021/', '2021-11-01']]),
+  });
+  assert.match(out['sitemap-skus.xml'], /<loc>[^<]*\/sku\/a<\/loc>\s*<lastmod>2021-03-17</);
+  // Unknown paths fall back to the sync date rather than being left bare.
+  assert.match(out['sitemap-skus.xml'], /<loc>[^<]*\/sku\/b<\/loc>\s*<lastmod>2026-08-19</);
+  assert.match(out['sitemap-pages.xml'], /<lastmod>2021-11-01</);
+});
+
+// Stamping one date on all 1,433 URLs every sync says every page changed
+// today, which teaches Google the signal is worthless. It was doing exactly
+// that before the history existed to date them from.
+test('a whole sitemap does not collapse to a single date', async () => {
+  const { renderSitemaps } = await import('../src/render/sitemap.mjs');
+  const out = renderSitemaps({
+    skus: [{ stringId: 'A', slug: 'a' }, { stringId: 'B', slug: 'b' }],
+    servicePlans: [],
+    meta: { document: { lastUpdated: '2026-08-19' } },
+    extraPaths: [],
+    lastmodByPath: new Map([['/sku/a', '2021-03-17'], ['/sku/b', '2024-01-19']]),
+  });
+  const dates = [...out['sitemap-skus.xml'].matchAll(/<lastmod>([^<]+)</g)].map((m) => m[1]);
+  assert.equal(new Set(dates).size, 2);
+});
+
+test('a page never claims to have changed after the data it is built from', async () => {
+  const { renderSitemaps } = await import('../src/render/sitemap.mjs');
+  const out = renderSitemaps({
+    skus: [{ stringId: 'A', slug: 'a' }],
+    servicePlans: [],
+    meta: { document: { lastUpdated: '2026-08-19' } },
+    extraPaths: [],
+    lastmodByPath: new Map([['/sku/a', '2099-01-01']]),
+  });
+  assert.match(out['sitemap-skus.xml'], /<lastmod>2026-08-19</);
+});
+
+test('the index entry carries the newest date inside each child', async () => {
+  const { renderSitemaps } = await import('../src/render/sitemap.mjs');
+  const out = renderSitemaps({
+    skus: [{ stringId: 'A', slug: 'a' }, { stringId: 'B', slug: 'b' }],
+    servicePlans: [],
+    meta: { document: { lastUpdated: '2026-08-19' } },
+    extraPaths: [],
+    lastmodByPath: new Map([['/sku/a', '2021-03-17'], ['/sku/b', '2024-01-19']]),
+  });
+  assert.match(out['sitemap.xml'], /sitemap-skus\.xml<\/loc>\s*<lastmod>2024-01-19</);
+});

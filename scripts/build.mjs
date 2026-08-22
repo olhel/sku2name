@@ -370,8 +370,45 @@ async function main() {
   await emit('data/NOTICE.txt', renderNoticeText({ syncedLabel: formatDate(meta.document?.lastUpdated) }));
   await emit('data/id-map.json', compactStringify(buildIdMap({ skus, servicePlans, tombstonePaths })));
 
+  // When each URL last actually changed, from the reconstructed history.
+  // Deterministic, since every date comes from committed data rather than a
+  // clock, and honest: a SKU untouched since 2021 says 2021.
+  const lastmodByPath = new Map();
+  if (history?.events?.length) {
+    const latestByGuid = new Map(Object.entries(history.firstSeen || {}));
+    for (const event of history.events) {
+      const known = latestByGuid.get(event.guid);
+      if (!known || event.date > known) latestByGuid.set(event.guid, event.date);
+    }
+    for (const sku of skus) {
+      const date = latestByGuid.get(sku.skuId);
+      if (date) lastmodByPath.set(skuPath(sku), date);
+    }
+    for (const plan of servicePlans) {
+      const date = latestByGuid.get(plan.planId);
+      if (date) lastmodByPath.set(planPath(plan), date);
+    }
+    for (const entry of tombstonePaths) {
+      const date = latestByGuid.get(entry.guid);
+      if (date) lastmodByPath.set(entry.path, date);
+    }
+    // A year archive last changed when its newest event landed, so
+    // /changes/2021/ stops claiming it changed this morning.
+    const newestIn = (list) => list.map((e) => e.date).sort().pop();
+    if (changeEvents.length) {
+      lastmodByPath.set('/changes/', newestIn(changeEvents));
+      const byYearDate = new Map();
+      for (const event of changeEvents) {
+        const year = event.date.slice(0, 4);
+        const known = byYearDate.get(year);
+        if (!known || event.date > known) byYearDate.set(year, event.date);
+      }
+      for (const [year, date] of byYearDate) lastmodByPath.set(`/changes/${year}/`, date);
+    }
+  }
+
   const canonicalPaths = pages.map((page) => page.path);
-  for (const [name, xml] of Object.entries(renderSitemaps({ skus, servicePlans, meta, extraPaths: ['/', '/browse/skus/', '/browse/service-plans/', '/about/', '/data/', '/llm/', ...disambiguationPaths, ...tombstonePaths.map((t) => t.path), ...changePaths] }))) {
+  for (const [name, xml] of Object.entries(renderSitemaps({ skus, servicePlans, meta, extraPaths: ['/', '/browse/skus/', '/browse/service-plans/', '/about/', '/data/', '/llm/', ...disambiguationPaths, ...tombstonePaths.map((t) => t.path), ...changePaths], lastmodByPath }))) {
     await emit(name, xml);
   }
   await emit('robots.txt', renderRobots());
