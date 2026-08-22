@@ -6,7 +6,12 @@
 
 import { byCodeUnit } from '../lib/sort.mjs';
 import { hashValue } from '../lib/hash.mjs';
-import { pickCanonical, collectAliases, resolvePlanNames } from './canonical-names.mjs';
+import {
+  pickCanonical,
+  collectAliases,
+  resolvePlanNames,
+  isWordDamageOf,
+} from './canonical-names.mjs';
 import { assignSlugs, emptyRegistry } from './slug-registry.mjs';
 
 /**
@@ -33,23 +38,40 @@ function formerNamesByGuid(history) {
   const byGuid = new Map();
   for (const event of history?.events || []) {
     if (!event.from || !event.guid) continue;
-    if (!byGuid.has(event.guid)) byGuid.set(event.guid, new Set());
-    byGuid.get(event.guid).add(event.from);
+    if (!byGuid.has(event.guid)) byGuid.set(event.guid, []);
+    byGuid.get(event.guid).push({ name: event.from, until: event.date });
+  }
+  // Oldest first, so the chain reads the way it happened. Five entities carry
+  // two: PROJECTPROFESSIONAL went from "PROJECT ONLINE PROFESSIONAL" to
+  // "Project Plan 3" to "Planner and Project Plan 3", and an unordered list
+  // of that says much less than the sequence does.
+  for (const entries of byGuid.values()) {
+    entries.sort((a, b) => byCodeUnit(a.until, b.until) || byCodeUnit(a.name, b.name));
   }
   return byGuid;
 }
 
-/** Former names that a searcher cannot already reach through a current one. */
-function unreachableFormerNames(formerNames, currentNames) {
-  const reachable = new Set(currentNames.filter(Boolean).map(squashForSearch));
+/**
+ * The rename chain, dropping spellings a searcher can already reach.
+ *
+ * `likelyTypo` marks a former name that is the current one with characters
+ * missing from inside a word, which is the same shape pickCanonical uses to
+ * spot a truncation. Microsoft published "Microsoft Teams Phone Resoure
+ * Account" for a while, and that belongs in the search index, because somebody
+ * may well have copied it, but not on the page as a name the product had.
+ */
+function renameChain(entries, currentNames) {
+  const current = currentNames.filter(Boolean);
+  const reachable = new Set(current.map(squashForSearch));
   const out = [];
-  for (const name of formerNames || []) {
-    const squashed = squashForSearch(name);
+  for (const entry of entries || []) {
+    const squashed = squashForSearch(entry.name);
     if (!squashed || reachable.has(squashed)) continue;
     reachable.add(squashed);
-    out.push(name);
+    const likelyTypo = current.some((name) => isWordDamageOf(entry.name, name));
+    out.push(likelyTypo ? { ...entry, likelyTypo: true } : { ...entry });
   }
-  return out.sort(byCodeUnit);
+  return out;
 }
 
 /**
@@ -159,20 +181,22 @@ export function normalizeDataset(
   // Former names last, once the canonical name and the current aliases are
   // settled, since reachability is judged against both.
   for (const sku of skuRecords) {
-    sku.aliases.former = unreachableFormerNames(formerByGuid.get(sku.skuId), [
+    sku.renamedFrom = renameChain(formerByGuid.get(sku.skuId), [
       sku.productName,
       sku.stringId,
       ...sku.aliases.productName,
       ...sku.aliases.stringId,
     ]);
+    sku.firstDocumented = history?.firstSeen?.[sku.skuId] || null;
   }
   for (const plan of planRecords.values()) {
-    plan.aliases.former = unreachableFormerNames(formerByGuid.get(plan.planId), [
+    plan.renamedFrom = renameChain(formerByGuid.get(plan.planId), [
       plan.friendlyName,
       plan.technicalName,
       ...(plan.aliases.friendly || []),
       ...(plan.aliases.technical || []),
     ]);
+    plan.firstDocumented = history?.firstSeen?.[plan.planId] || null;
   }
 
   const skus = [...skuRecords].sort((a, b) => byCodeUnit(a.skuId, b.skuId));

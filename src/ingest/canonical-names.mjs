@@ -160,7 +160,7 @@ function truncationRank(name, allNames) {
 }
 
 /** True when `name` is `other` with characters missing from inside its words. */
-function isWordDamageOf(name, other) {
+export function isWordDamageOf(name, other) {
   const words = name.split(/\s+/);
   const otherWords = other.split(/\s+/);
   if (words.length !== otherWords.length) return false;

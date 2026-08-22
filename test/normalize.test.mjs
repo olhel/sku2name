@@ -106,7 +106,7 @@ test('a name Microsoft no longer uses becomes a searchable alias', () => {
       { date: '2021-05-21', type: 'sku-renamed', guid: SKU_GUID, from: 'Office 365 Advanced Threat Protection', to: 'Shared Product' },
     ]),
   });
-  assert.deepEqual(out.skus[0].aliases.former, ['Office 365 Advanced Threat Protection']);
+  assert.deepEqual(out.skus[0].renamedFrom.map((r) => r.name), ['Office 365 Advanced Threat Protection']);
 });
 
 test('a former name the scorer can already reach is not shipped twice', () => {
@@ -119,7 +119,7 @@ test('a former name the scorer can already reach is not shipped twice', () => {
       { date: '2022-09-01', type: 'sku-retitled', guid: SKU_GUID, from: 'shared-product', to: 'Shared Product' },
     ]),
   });
-  assert.deepEqual(out.skus[0].aliases.former, [], 'both squash to the current name');
+  assert.deepEqual(out.skus[0].renamedFrom.map((r) => r.name), [], 'both squash to the current name');
 });
 
 test('the filter is by reachability, not by event type', () => {
@@ -132,7 +132,7 @@ test('the filter is by reachability, not by event type', () => {
       { date: '2021-02-01', type: 'sku-renamed', guid: SKU_GUID, from: 'Shared  Product', to: 'Shared Product' },
     ]),
   });
-  assert.deepEqual(out.skus[0].aliases.former, ['Shared Producto']);
+  assert.deepEqual(out.skus[0].renamedFrom.map((r) => r.name), ['Shared Producto']);
 });
 
 test('a plan picks up its former names too', () => {
@@ -142,10 +142,10 @@ test('a plan picks up its former names too', () => {
     ]),
   });
   const plan = out.servicePlans.find((p) => p.planId === REAL_PLAN);
-  assert.deepEqual(plan.aliases.former, ['Ye Olde Plan']);
+  assert.deepEqual(plan.renamedFrom.map((r) => r.name), ['Ye Olde Plan']);
 });
 
-test('a GUID renamed repeatedly keeps every distinct spelling, sorted', () => {
+test('a GUID renamed repeatedly keeps every distinct spelling, oldest first', () => {
   // Microsoft flip-flopped several names across 2021, so the same GUID can
   // carry more than one dead spelling and the order must not depend on event
   // order.
@@ -156,11 +156,11 @@ test('a GUID renamed repeatedly keeps every distinct spelling, sorted', () => {
       { date: '2021-07-21', type: 'sku-renamed', guid: SKU_GUID, from: 'Zebra Name', to: 'Shared Product' },
     ]),
   });
-  assert.deepEqual(out.skus[0].aliases.former, ['Alpha Name', 'Zebra Name']);
+  assert.deepEqual(out.skus[0].renamedFrom.map((r) => r.name), ['Zebra Name', 'Alpha Name']);
 });
 
 test('no history at all is fine, the field is simply empty', () => {
   const out = normalizeDataset(merged([observation(REAL_PLAN, 'REAL_PLAN', 'Real Plan')]));
-  assert.deepEqual(out.skus[0].aliases.former, []);
-  assert.deepEqual(out.servicePlans[0].aliases.former, []);
+  assert.deepEqual(out.skus[0].renamedFrom.map((r) => r.name), []);
+  assert.deepEqual(out.servicePlans[0].renamedFrom, []);
 });

@@ -43,6 +43,66 @@ export function provenance(meta) {
 }
 
 /**
+ * When Microsoft first published this identifier.
+ *
+ * Reconstructed from the licensing reference's own git history, which is the
+ * only record of it: Microsoft publishes no changelog for the file. The date
+ * means "first appeared in the published reference", never "the product
+ * existed from", and the two are not the same claim.
+ *
+ * 321 of 1,419 entities were already present in the earliest revision that
+ * parses, so for those the date is a floor rather than an event and the page
+ * says "before" instead of inventing an addition date for a quarter of the
+ * catalogue.
+ */
+export function firstDocumentedRow(firstDocumented, trackedFrom) {
+  // Both are required. Without the floor there is no way to tell a genuine
+  // first appearance from one of the 321 that were simply already there, and a
+  // bare date would then be a fabricated claim for a quarter of the pages.
+  if (!firstDocumented || !trackedFrom) return '';
+  const atFloor = firstDocumented <= trackedFrom;
+  const shown = formatDate(firstDocumented);
+  if (!shown) return '';
+  return summaryRow({
+    label: 'First documented',
+    value: atFloor ? `Before ${shown}` : shown,
+    plain: true,
+  });
+}
+
+/**
+ * The names Microsoft used before the current one, oldest first.
+ *
+ * This is content that exists nowhere else, including in Microsoft's own
+ * documentation, which only ever shows today's name. It is also the answer to
+ * a question people genuinely arrive with, holding an old contract or an
+ * export from two years ago.
+ *
+ * Entries flagged likelyTypo are left out. Microsoft published "Microsoft
+ * Teams Phone Resoure Account" for two years, and it belongs in the search
+ * index because somebody may have copied it, but printing it here as a name
+ * the product once had would be repeating a typo as fact.
+ */
+export function renameNote(renamedFrom) {
+  const chain = (renamedFrom || []).filter((entry) => entry && entry.name && !entry.likelyTypo);
+  if (chain.length === 0) return '';
+
+  const parts = chain.map((entry, index) => {
+    const when = formatDate(entry.until);
+    const lead = index === 0 ? 'Microsoft called this' : 'then';
+    return html`${raw(index === 0 ? '' : ', ')}${lead}
+      <span class="mono">${entry.name}</span>${when
+        ? raw(` until <time datetime="${esc(entry.until)}">${esc(when)}</time>`)
+        : ''}`;
+  });
+
+  return html`<div class="note">
+      ${parts}. Old names stay searchable here, so an identifier from an older
+      agreement or export still finds this page.
+    </div>`;
+}
+
+/**
  * The filter bar, rendered only above a row count where scanning stops working.
  * Below that it is noise.
  */

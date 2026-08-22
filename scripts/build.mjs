@@ -93,13 +93,18 @@ async function buildAssets() {
 async function main() {
   const started = Date.now();
 
-  const [skus, servicePlans, incompatibilityGroups, meta, slugRegistry] = await Promise.all([
+  const [skus, servicePlans, incompatibilityGroups, meta, history, slugRegistry] = await Promise.all([
     readFile(join(DATA, 'skus.json'), 'utf8').then(JSON.parse),
     readFile(join(DATA, 'service-plans.json'), 'utf8').then(JSON.parse),
     readFile(join(DATA, 'incompatibility-groups.json'), 'utf8').then(JSON.parse),
     readFile(join(DATA, 'source-meta.json'), 'utf8').then(JSON.parse),
+    readFile(join(DATA, 'history.json'), 'utf8').then(JSON.parse).catch(() => null),
     readFile(join(DATA, 'slug-registry.json'), 'utf8').then(JSON.parse),
   ]);
+
+  // trackedFrom lets a page tell "first appeared on this date" apart from
+  // "was already there when our history starts", which is true of 321 entities.
+  meta.history = history ? { trackedFrom: history.trackedFrom } : null;
 
   await rm(DIST, { recursive: true, force: true });
   await copyDir(join(ROOT, 'public'), DIST);

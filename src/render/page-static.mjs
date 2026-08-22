@@ -377,6 +377,27 @@ export function renderDataPage({ meta, assets, counts }) {
         <a href="/data/source-meta.json">source-meta.json</a>.
       </p>
 
+      <h2 id="history">Where the dates and former names come from</h2>
+      <p>
+        Microsoft publishes no changelog for the licensing reference, but the markdown half of it
+        is maintained in a public repository. Replaying its commit history, and parsing every
+        revision with the same code that builds this site, reconstructs one.
+      </p>
+      <p>
+        That is where <strong>First documented</strong> and <strong>Microsoft called this</strong>
+        come from. A date means the identifier first appeared in Microsoft's published reference,
+        which is not the same claim as when a product existed or went on sale. Where an identifier
+        was already present in the earliest revision that can be parsed, the page says
+        <em>before</em> that date rather than inventing an arrival.
+      </p>
+      <p>
+        Names Microsoft has since replaced stay searchable, so an identifier copied from an older
+        agreement or export still finds the right page. Two kinds are deliberately not shown as
+        former names: a retitling that only changes capitalisation or punctuation, and a spelling
+        that is the current name with characters missing, which is an upstream typo rather than a
+        name the product ever had. Both remain searchable.
+      </p>
+
       <h2 id="license">Attribution and license</h2>
       <p>
         Microsoft's licensing reference is published in the

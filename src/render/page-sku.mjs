@@ -14,6 +14,8 @@ import {
   dataTable,
   copyLabel,
   ctaCard,
+  firstDocumentedRow,
+  renameNote,
 } from './components.mjs';
 
 export function skuPath(sku) {
@@ -60,8 +62,10 @@ export function renderSkuPage({ sku, plans, similar, meta, assets }) {
       ${summaryRow({ label: 'SKU part number', value: sku.stringId, copyId: 'sku-string-id' })}
       ${summaryRow({ label: 'SKU GUID', value: sku.skuId, copyId: 'sku-guid' })}
       ${summaryRow({ label: 'Included service plans', value: formatNumber(planCount), plain: true })}
+      ${firstDocumentedRow(sku.firstDocumented, meta.history?.trackedFrom)}
     </dl>
     ${provenance(meta)}
+    ${renameNote(sku.renamedFrom)}
     ${aliasNote(sku)}
 
     <h2 class="section-head">Service plans included in ${sku.productName}</h2>

@@ -34,7 +34,7 @@ export function buildSearchIndexes({ skus, servicePlans, reverse }) {
     const aliases = [
       ...(record.aliases?.productName || []),
       ...(record.aliases?.stringId || []),
-      ...(record.aliases?.former || []),
+      ...(record.renamedFrom || []).map((entry) => entry.name),
     ];
     if (aliases.length) sku.a[index] = aliases;
   });
@@ -48,7 +48,7 @@ export function buildSearchIndexes({ skus, servicePlans, reverse }) {
     const aliases = [
       ...(record.aliases?.friendly || []),
       ...(record.aliases?.technical || []),
-      ...(record.aliases?.former || []),
+      ...(record.renamedFrom || []).map((entry) => entry.name),
     ];
     if (aliases.length) plan.a[index] = aliases;
   });

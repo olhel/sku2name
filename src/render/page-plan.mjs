@@ -15,6 +15,8 @@ import {
   dataTable,
   copyLabel,
   ctaCard,
+  firstDocumentedRow,
+  renameNote,
 } from './components.mjs';
 
 export function planPath(plan) {
@@ -78,8 +80,10 @@ export function renderPlanPage({ plan, skus, conflicts, meta, assets }) {
         : summaryRow({ label: 'Service plan name', value: plan.technicalName, copyId: 'plan-name' })}
       ${summaryRow({ label: 'Service plan GUID', value: plan.planId, copyId: 'plan-guid' })}
       ${summaryRow({ label: 'Included in', value: `${formatNumber(skuCount)} SKUs`, plain: true })}
+      ${firstDocumentedRow(plan.firstDocumented, meta.history?.trackedFrom)}
     </dl>
     ${provenance(meta)}
+    ${renameNote(plan.renamedFrom)}
     ${plan.retiredUpstream
       ? html`<div class="chips"><span class="chip chip-retired">Marked retired by Microsoft</span></div>`
       : ''}
