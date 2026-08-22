@@ -594,55 +594,59 @@ a.chip:hover {
 
 /* ---------- changes ---------- */
 
-.change-day {
-  margin-top: var(--sp-5);
-}
-.change-date {
+/* The changelog reuses table.data wholesale, so only the two things it adds
+   are defined here: the date band that opens each day's row group, and the
+   verb column. Everything else, the sticky header, the hover, the dominance
+   rule on the name, comes from the same component the SKU pages use. */
+.data.changes .change-day th {
+  padding: var(--sp-3) var(--sp-4) var(--sp-2);
+  background: var(--surface-sunk);
+  border-top: var(--bw) solid var(--border-strong);
   font-size: var(--fs-sm);
-  font-weight: 600;
+  font-weight: var(--fw-bold);
+  color: var(--text);
+}
+.data.changes .change-day .meta {
+  display: inline;
+  margin-left: var(--sp-2);
+  font-weight: var(--fw-normal);
+}
+/* Body cells only. Unscoped, this outranks the thead rule on specificity and
+   the "Change" heading renders a size larger than the one beside it. */
+.data.changes td.col-change {
+  white-space: nowrap;
   color: var(--text-muted);
-  letter-spacing: .02em;
-  padding-bottom: var(--sp-2);
-  border-bottom: var(--bw) solid var(--border);
-}
-.change-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-/* A fixed label column so the verbs line up and the page can be scanned by
-   what happened rather than read line by line. It collapses below the single
-   breakpoint, where two columns leave nothing for the name. */
-.change {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0 var(--sp-3);
-  padding: var(--sp-2) 0;
-  border-bottom: var(--bw) solid var(--border);
-}
-.change-kind {
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-}
-.change-what code {
-  color: var(--text-muted);
-}
-.change-from {
-  display: block;
-  font-size: var(--fs-xs);
-  color: var(--text-faint);
+  font-size: var(--fs-sm);
 }
 .change-years {
-  margin-top: var(--sp-6);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
 }
 .change-count {
   font-size: var(--fs-xs);
   color: var(--text-faint);
 }
 
-@media (min-width: 40rem) {
-  .change {
-    grid-template-columns: 11rem 1fr;
+/* Below the single breakpoint the verb moves above the name rather than
+   squeezing the name into half a column. */
+@media (max-width: 39.999rem) {
+  .data.changes,
+  .data.changes tbody,
+  .data.changes tr,
+  .data.changes td,
+  .data.changes th {
+    display: block;
+  }
+  .data.changes thead {
+    display: none;
+  }
+  .data.changes .col-change {
+    padding-bottom: 0;
+    border-top: var(--bw) solid var(--border);
+  }
+  .data.changes th[scope='row'] {
+    border-top: 0;
+    padding-top: 2px;
   }
 }
 

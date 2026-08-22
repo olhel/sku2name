@@ -35,11 +35,59 @@ export function isPublishable(event) {
 }
 
 /**
+ * Drop removals that were later reversed, and the re-additions that reversed
+ * them, so the page reports net change rather than Microsoft's editing.
+ *
+ * This is the difference between a changelog and a diff of one document. The
+ * history is reconstructed from the markdown alone, because git is the only
+ * version history either source has, but the site merges the markdown with the
+ * CSV. So when a SKU drops out of the markdown and the CSV still lists it,
+ * nothing changes here at all: the page stays up, because the merge is a union.
+ *
+ * Measured, this is not an edge case. 81 removal events, and 77 of them are of
+ * entities that are live right now. 78 are round trips, half of those lasting
+ * a single day. Publishing them would put "Removed" beside a working link 77
+ * times and describe Microsoft reformatting a table as licensing change.
+ *
+ * Each removal cancels the next re-addition of the same GUID, so a SKU that
+ * came and went repeatedly nets out correctly and only a removal that stuck
+ * survives.
+ */
+export function netChanges(events) {
+  const byGuid = new Map();
+  for (const event of events) {
+    if (!byGuid.has(event.guid)) byGuid.set(event.guid, []);
+    byGuid.get(event.guid).push(event);
+  }
+
+  const cancelled = new Set();
+  for (const list of byGuid.values()) {
+    const ordered = [...list].sort((a, b) => byCodeUnit(a.date, b.date));
+    const openRemovals = [];
+    for (const event of ordered) {
+      if (event.type === 'sku-removed' || event.type === 'plan-removed') {
+        openRemovals.push(event);
+      } else if (event.type === 'sku-added' || event.type === 'plan-added') {
+        const removal = openRemovals.shift();
+        if (removal) {
+          cancelled.add(removal);
+          cancelled.add(event);
+        }
+      }
+    }
+  }
+  return events.filter((event) => !cancelled.has(event));
+}
+
+/**
  * How each event reads, and whether it is about a SKU or a plan.
  *
- * "Returned" exists because MCOPSTN_5 was documented from March 2021, vanished,
- * and came back on 19 August 2026. Calling that "added" would contradict the
- * "First documented" line on its own page.
+ * "Returned" guards a caller that has not run netChanges: an addition of
+ * something documented earlier is not a new SKU, and calling it "Added" would
+ * contradict the "First documented" line on its own page. The built pages do
+ * run netChanges, which cancels every re-addition, so nothing reaches this
+ * branch today. It is kept because groupByDate is exported and a future caller
+ * that skips the filter should still read correctly rather than lie.
  */
 export function describe(event, firstSeen) {
   const returned = event.type === 'sku-added' && firstSeen && firstSeen < event.date;
@@ -87,19 +135,29 @@ export function groupByDate(events, firstSeen = {}) {
     }));
 }
 
+/**
+ * One row of the same data table the SKU and plan pages use.
+ *
+ * Reusing table.data rather than inventing a second row style is the point:
+ * the site's identity is tabular reference density, and a changelog is
+ * genuinely three columns of it. It also inherits the dominance rule, the
+ * sticky header and the hover state without restating any of them.
+ */
 function eventRow(event, resolve) {
   const target = resolve(event.guid);
   const shown = event.type === 'sku-renamed' || event.type === 'plan-renamed' ? event.to : event.name;
   const title = shown || event.id || event.guid;
-  const named = target ? html`<a href="${target.href}">${title}</a>` : html`${title}`;
 
-  return html`<li class="change">
-      <span class="change-kind">${event.label}</span>
-      <span class="change-what">
-        ${named}${event.id && event.id !== title ? html` <code>${event.id}</code>` : ''}
-        ${event.from ? html`<span class="change-from">was ${event.from}</span>` : ''}
-      </span>
-    </li>`;
+  return html`<tr>
+      <td class="col-change">${event.label}</td>
+      <th scope="row">
+        ${target
+          ? html`<a class="name" href="${target.href}">${title}</a>`
+          : html`<span class="name">${title}</span>`}
+        ${event.id && event.id !== title ? html`<span class="tech">${event.id}</span>` : ''}
+        ${event.from ? html`<span class="meta">was ${event.from}</span>` : ''}
+      </th>
+    </tr>`;
 }
 
 /**
@@ -112,8 +170,8 @@ export function renderChangesPage({ year, days, total, years, resolve, meta, ass
   const heading = year ? `Microsoft 365 licensing changes in ${year}` : 'Recent Microsoft 365 licensing changes';
 
   const lede = year
-    ? html`Every change Microsoft made to its licensing reference during ${year}: ${formatNumber(total)}
-        in all. Service plans and SKUs added, withdrawn or renamed.`
+    ? html`SKUs and service plans Microsoft added, withdrew or renamed in ${year}: ${formatNumber(total)}
+        in all. Edits it reversed later are left out, so this is what actually changed.`
     : html`What Microsoft has changed in its licensing reference over the last ${windowMonths} months,
         ${formatNumber(total)} changes in all. Microsoft publishes no changelog for this, so it is
         reconstructed from the reference's own revision history.`;
@@ -124,34 +182,50 @@ export function renderChangesPage({ year, days, total, years, resolve, meta, ass
   ])}
     <h1>${heading}</h1>
     <p class="lede">${lede}</p>
+    <p class="chip-note">
+      Dates are when Microsoft's published reference changed, which is not necessarily when a
+      product launched or was withdrawn. An entry Microsoft removed and then restored is not
+      listed, because nothing changed in the end.
+      <a href="/data/#history">How this is built</a>.
+    </p>
+
+    <nav class="change-years" aria-label="Changes by year">
+      ${year ? html`<a href="/changes/">Recent</a>` : html`<strong>Recent</strong>`}
+      ${years.map(
+        (entry) => html`${raw(' · ')}${entry.year === year
+          ? html`<strong>${entry.year}</strong>`
+          : html`<a href="/changes/${entry.year}/">${entry.year}</a>`}
+        <span class="change-count">${formatNumber(entry.total)}</span>`
+      )}
+    </nav>
 
     ${days.length === 0
       ? html`<p class="note">Microsoft published no changes in this period.</p>`
-      : days.map(
-          (day) => html`<section class="change-day">
-            <h2 class="change-date">
-              <time datetime="${day.date}">${formatDate(day.date)}</time>
-            </h2>
-            <ul class="change-list">${day.items.map((event) => eventRow(event, resolve))}</ul>
-          </section>`
-        )}
+      : html`<div class="table-wrap">
+          <table class="data changes">
+            <caption class="vh">
+              Changes to Microsoft's licensing reference, newest first, grouped by the date they appeared
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-change">Change</th>
+                <th scope="col">What changed</th>
+              </tr>
+            </thead>
+            ${days.map(
+              (day) => html`<tbody>
+                <tr class="change-day">
+                  <th scope="rowgroup" colspan="2">
+                    <time datetime="${day.date}">${formatDate(day.date)}</time>
+                    <span class="meta">${formatNumber(day.items.length)} change${day.items.length === 1 ? '' : 's'}</span>
+                  </th>
+                </tr>
+                ${day.items.map((event) => eventRow(event, resolve))}
+              </tbody>`
+            )}
+          </table>
+        </div>`}
 
-    <nav class="change-years" aria-label="Changes by year">
-      <h2 class="section-head">By year</h2>
-      <p>
-        ${years.map(
-          (entry, index) => html`${raw(index ? ' · ' : '')}${entry.year === year
-            ? html`<strong>${entry.year}</strong>`
-            : html`<a href="/changes/${entry.year}/">${entry.year}</a>`}
-          <span class="change-count">${formatNumber(entry.total)}</span>`
-        )}
-      </p>
-      <p class="chip-note">
-        Dates are when Microsoft's published reference changed, which is not
-        necessarily when a product launched or was withdrawn.
-        <a href="/data/#history">How this is built</a>.
-      </p>
-    </nav>
     ${ctaCard()}`;
 
   return renderPage({

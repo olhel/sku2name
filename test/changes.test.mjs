@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isPublishable, describe as describeEvent, groupByDate, renderChangesPage } from '../src/render/page-changes.mjs';
+import {
+  isPublishable,
+  describe as describeEvent,
+  groupByDate,
+  renderChangesPage,
+  netChanges,
+} from '../src/render/page-changes.mjs';
 
 const ev = (over) => ({ date: '2026-08-19', type: 'sku-added', guid: 'g1', id: 'SPE_E5', name: 'Microsoft 365 E5', ...over });
 
@@ -118,8 +124,71 @@ test('an empty period says so rather than rendering a bare heading', () => {
 });
 
 test('the page states that dates are documentation dates', () => {
+  // Whitespace-insensitive: the sentence wraps differently as the copy moves,
+  // and a test that breaks on a line break is testing the wrong thing.
   // The distinction matters: these are the days Microsoft's reference changed,
   // not the days products launched or were withdrawn.
   const page = renderChangesPage({ year: null, days: [], total: 0, years, resolve: () => null, meta, assets });
-  assert.match(page, /not\s+necessarily when a product launched/i);
+  assert.match(page, /not\s+necessarily\s+when\s+a\s+product\s+launched/i);
+});
+
+/* ---------- net change, not edit churn ---------- */
+
+// The history is reconstructed from the markdown alone, but the site merges
+// the markdown with the CSV. So a SKU dropping out of the markdown while the
+// CSV still lists it changes nothing here: the page stays up, because the
+// merge is a union. Measured on real data, 77 of 81 removal events are of
+// entities that are live right now, and 78 are round trips, half of them
+// lasting a single day.
+test('a removal that was later reversed is not published, nor is the return', () => {
+  const events = [
+    ev({ date: '2026-08-03', type: 'sku-removed', guid: 'g1', name: 'Marketing App' }),
+    ev({ date: '2026-08-19', type: 'sku-added', guid: 'g1', name: 'Marketing App' }),
+  ];
+  assert.deepEqual(netChanges(events), []);
+});
+
+test('a removal that stuck is still published', () => {
+  const events = [ev({ date: '2023-05-03', type: 'sku-removed', guid: 'gone', name: 'Teams Premium' })];
+  assert.equal(netChanges(events).length, 1);
+});
+
+test('a first appearance survives, and only the re-addition is cancelled', () => {
+  const events = [
+    ev({ date: '2021-03-17', type: 'sku-added', guid: 'g1' }),
+    ev({ date: '2024-05-06', type: 'sku-removed', guid: 'g1' }),
+    ev({ date: '2026-03-17', type: 'sku-added', guid: 'g1' }),
+  ];
+  const net = netChanges(events);
+  assert.equal(net.length, 1);
+  assert.equal(net[0].date, '2021-03-17', 'the original addition is the real event');
+});
+
+// MCOPSTN_5 verbatim: added, removed, added, removed, added.
+test('repeated cycles net out, each removal cancelling the next return', () => {
+  const events = [
+    ev({ date: '2021-03-17', type: 'sku-added', guid: 'g1' }),
+    ev({ date: '2024-05-06', type: 'sku-removed', guid: 'g1' }),
+    ev({ date: '2026-03-17', type: 'sku-added', guid: 'g1' }),
+    ev({ date: '2026-08-03', type: 'sku-removed', guid: 'g1' }),
+    ev({ date: '2026-08-19', type: 'sku-added', guid: 'g1' }),
+  ];
+  assert.deepEqual(netChanges(events).map((e) => e.date), ['2021-03-17']);
+});
+
+test('cancelling is per GUID, so unrelated entities do not interfere', () => {
+  const events = [
+    ev({ date: '2026-08-03', type: 'sku-removed', guid: 'a', name: 'A' }),
+    ev({ date: '2026-08-19', type: 'sku-added', guid: 'b', name: 'B' }),
+  ];
+  assert.equal(netChanges(events).length, 2);
+});
+
+test('renames are never cancelled', () => {
+  const events = [
+    ev({ date: '2026-08-03', type: 'sku-removed', guid: 'g1' }),
+    ev({ date: '2026-08-10', type: 'sku-renamed', guid: 'g1', from: 'A', to: 'B' }),
+    ev({ date: '2026-08-19', type: 'sku-added', guid: 'g1' }),
+  ];
+  assert.deepEqual(netChanges(events).map((e) => e.type), ['sku-renamed']);
 });

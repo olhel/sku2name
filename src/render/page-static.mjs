@@ -377,7 +377,7 @@ export function renderDataPage({ meta, assets, counts }) {
         <a href="/data/source-meta.json">source-meta.json</a>.
       </p>
 
-      <h2 id="history">Where the dates and former names come from</h2>
+      <h2 id="history">Where the dates, former names and changelog come from</h2>
       <p>
         Microsoft publishes no changelog for the licensing reference, but the markdown half of it
         is maintained in a public repository. Replaying its commit history, and parsing every
@@ -397,6 +397,23 @@ export function renderDataPage({ meta, assets, counts }) {
         that is the current name with characters missing, which is an upstream typo rather than a
         name the product ever had. Both remain searchable.
       </p>
+      <p>
+        The same reconstruction produces <a href="/changes/">the changelog</a>. Two kinds of edit
+        are left out of it, both because they would drown the real changes:
+      </p>
+      <ul class="plain-list">
+        <li>
+          Retitlings that only change capitalisation or punctuation. In September 2022 Microsoft
+          recased 90 SKU names in a single pass, and reporting those as renames would bury the
+          handful that were real.
+        </li>
+        <li>
+          An entry Microsoft removed and later restored. Because sku2name merges both of Microsoft's
+          files, a SKU that drops out of one while the other still lists it never actually
+          disappears from this site, so publishing a removal and a return would describe a change
+          that did not happen. Only a removal that stuck is listed.
+        </li>
+      </ul>
 
       <h2 id="license">Attribution and license</h2>
       <p>

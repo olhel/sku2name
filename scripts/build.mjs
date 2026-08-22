@@ -40,7 +40,7 @@ import {
 } from '../src/render/page-static.mjs';
 import { buildSearchIndexes } from '../src/render/search-index.mjs';
 import { renderSitemaps } from '../src/render/sitemap.mjs';
-import { renderChangesPage, groupByDate, isPublishable } from '../src/render/page-changes.mjs';
+import { renderChangesPage, groupByDate, isPublishable, netChanges } from '../src/render/page-changes.mjs';
 import { renderRobots, renderLlmsTxt } from '../src/render/robots.mjs';
 import { renderNoticeText } from '../src/render/attribution.mjs';
 
@@ -264,7 +264,7 @@ async function main() {
       return tombstone ? { href: tombstone } : null;
     };
 
-    const publishable = history.events.filter(isPublishable);
+    const publishable = netChanges(history.events.filter(isPublishable));
     const byYear = new Map();
     for (const event of publishable) {
       const year = event.date.slice(0, 4);
