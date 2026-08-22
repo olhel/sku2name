@@ -211,6 +211,19 @@ async function main() {
       .sort(([a], [b]) => byCodeUnit(a, b));
 
     for (const [guid, record] of entries) {
+      // Microsoft sometimes reclassifies rather than withdraws. MCOSMS2 was a
+      // SKU for about a fortnight and is now a service plan inside MCOPSTN2,
+      // carrying the very same GUID. Saying "Microsoft removed this" there
+      // would be false, and where the identifier went is the most useful
+      // thing the page can say, so look for a live entity holding the GUID.
+      const liveSku = skuById.get(guid);
+      const livePlan = planById.get(guid);
+      const nowPublishedAs = liveSku
+        ? { kind: 'sku', href: skuPath(liveSku), name: liveSku.productName }
+        : livePlan
+          ? { kind: 'servicePlan', href: planPath(livePlan), name: planHeading(livePlan) }
+          : null;
+
       const html = renderTombstonePage({
         kind,
         slug: record.slug,
@@ -218,6 +231,7 @@ async function main() {
         lastKnown: record.lastKnown,
         retiredOn: record.retiredOn,
         firstSeen: record.firstSeen,
+        nowPublishedAs,
         meta,
         assets,
       });
@@ -332,9 +346,12 @@ function buildIdMap({ skus, servicePlans, tombstonePaths = [] }) {
     if (plan.technicalName) alias[key(plan.technicalName)] = path;
     for (const name of plan.aliases?.technical || []) alias[key(name)] = path;
   }
-  // Retired GUIDs resolve to their tombstone. Someone pasting a GUID out of
-  // an old Graph export is exactly who that page is for.
-  for (const entry of tombstonePaths) guid[entry.guid] = entry.path;
+  // Retired GUIDs resolve to their tombstone, but never at the expense of a
+  // live entity. A reclassified identifier is held by both a tombstone and the
+  // thing it became, and someone pasting that GUID wants what it is now.
+  for (const entry of tombstonePaths) {
+    if (!guid[entry.guid]) guid[entry.guid] = entry.path;
+  }
   return { guid, alias };
 }
 

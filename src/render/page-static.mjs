@@ -142,7 +142,7 @@ export function renderDisambiguationPage({ slug, kind, entries, meta, assets }) 
  * Where we withdrew something of our own making, retiredReason is "correction"
  * and no page is built, because a tombstone is a claim about Microsoft's data.
  */
-export function renderTombstonePage({ kind, slug, guid, lastKnown, retiredOn, firstSeen, meta, assets }) {
+export function renderTombstonePage({ kind, slug, guid, lastKnown, retiredOn, firstSeen, nowPublishedAs = null, meta, assets }) {
   const isSku = kind === 'sku';
   const path = `/${isSku ? 'sku' : 'service-plan'}/${slug}`;
   const noun = isSku ? 'SKU' : 'service plan';
@@ -155,10 +155,16 @@ export function renderTombstonePage({ kind, slug, guid, lastKnown, retiredOn, fi
     { href: isSku ? '/browse/skus/' : '/browse/service-plans/', label: isSku ? 'SKUs' : 'Service plans' },
     { label: name },
   ])}
+    <p class="chips chips-eyebrow"><span class="chip chip-retired">${nowPublishedAs ? `No longer a ${noun}` : 'Removed by Microsoft'}</span></p>
     <h1>${name}</h1>
     <p class="lede">
-      Microsoft removed this ${noun} from its licensing reference${removed ? raw(` on <time datetime="${esc(retiredOn)}">${esc(removed)}</time>`) : ''}.
-      It is no longer in the published data, so the details below are the last ones Microsoft gave.
+      ${nowPublishedAs
+        ? html`Microsoft no longer publishes this as a ${noun}${removed ? raw(` as of <time datetime="${esc(retiredOn)}">${esc(removed)}</time>`) : ''}.
+            The same identifier is now
+            <a href="${nowPublishedAs.href}">${nowPublishedAs.name}</a>, a
+            ${nowPublishedAs.kind === 'sku' ? 'SKU' : 'service plan'}.`
+        : html`Microsoft removed this ${noun} from its licensing reference${removed ? raw(` on <time datetime="${esc(retiredOn)}">${esc(removed)}</time>`) : ''}.
+            It is no longer in the published data, so the details below are the last ones Microsoft gave.`}
     </p>
     <dl class="summary card">
       ${technical ? summaryRow({ label: isSku ? 'SKU part number' : 'Service plan name', value: technical, copyId: 'tomb-technical' }) : ''}
@@ -170,9 +176,12 @@ export function renderTombstonePage({ kind, slug, guid, lastKnown, retiredOn, fi
 
     <h2 class="section-head">What this means</h2>
     <ul class="plain-list">
-      <li>The GUID above is still valid as an identifier. Microsoft does not reuse GUIDs, so anything holding it still refers to this ${noun}.</li>
-      <li>A tenant assigned this ${noun} before it was withdrawn may still show it in Microsoft Graph or a licence report.</li>
-      <li>Microsoft publishes no replacement mapping, so what to move to is not something this page can tell you.</li>
+      ${nowPublishedAs
+        ? html`<li>The GUID above is unchanged. Microsoft moved it rather than retiring it, so anything holding that GUID now refers to <a href="${nowPublishedAs.href}">${nowPublishedAs.name}</a>.</li>
+            <li>Nothing needs to be reassigned. This is a change in how Microsoft classifies the identifier, not a change to what a tenant holds.</li>`
+        : html`<li>The GUID above is still valid as an identifier. Microsoft does not reuse GUIDs, so anything holding it still refers to this ${noun}.</li>
+            <li>A tenant assigned this ${noun} before it was withdrawn may still show it in Microsoft Graph or a licence report.</li>
+            <li>Microsoft publishes no replacement mapping, so what to move to is not something this page can tell you.</li>`}
       <li>This page is kept at its original address so the identifier still resolves. It is not in the browse lists, because it is not current.</li>
     </ul>
     <span id="tomb-technical-label" hidden>Copy ${isSku ? 'SKU part number' : 'service plan name'}</span>
@@ -184,8 +193,10 @@ export function renderTombstonePage({ kind, slug, guid, lastKnown, retiredOn, fi
     // known name alone can fill the whole 60-character budget. Appended, the
     // one word that stops someone acting on a SKU that no longer exists is
     // the first thing cut.
-    title: buildTitle(`Retired: ${name}`),
-    description: `${name}${technical ? ` (${technical})` : ''} was a Microsoft 365 ${noun} that Microsoft removed from its licensing reference${removed ? ` on ${removed}` : ''}. Its GUID and identifiers are recorded here.`,
+    title: buildTitle(nowPublishedAs ? `No longer a ${noun}: ${name}` : `Retired: ${name}`),
+    description: nowPublishedAs
+      ? `${name}${technical ? ` (${technical})` : ''} is no longer published as a Microsoft 365 ${noun}. The same GUID is now ${nowPublishedAs.name}, a ${nowPublishedAs.kind === 'sku' ? 'SKU' : 'service plan'}.`
+      : `${name}${technical ? ` (${technical})` : ''} was a Microsoft 365 ${noun} that Microsoft removed from its licensing reference${removed ? ` on ${removed}` : ''}. Its GUID and identifiers are recorded here.`,
     path,
     body,
     assets,

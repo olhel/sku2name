@@ -567,6 +567,16 @@ a.chip:hover {
 }
 .chip-retired {
   background: var(--warn-wash);
+  color: var(--warn-ink);
+  border-color: var(--warn-edge);
+}
+/* Status above the heading rather than below the card. On a tombstone the
+   name alone looks like any other live page, and someone skimming in from a
+   search result can copy a GUID for a SKU that no longer exists. Read before
+   the name, it frames everything after it. */
+.chips-eyebrow {
+  margin-top: var(--sp-3);
+  margin-bottom: var(--sp-2);
 }
 .chip-note {
   font-size: var(--fs-xs);

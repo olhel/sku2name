@@ -94,7 +94,13 @@ export const LIGHT = {
   '--focus': '#0248CE',
   '--ok': '#007A55',
   '--ok-wash': '#CAF4E8',
+  // "Watch" surface for a withdrawn entity. Light yellow is one of the core 13
+  // and the manual blesses it for exactly this on customer-facing material.
+  // It fills in light and becomes the ink in dark, so the meaning is carried by
+  // the same colour in both themes rather than by two unrelated ones.
   '--warn-wash': '#FEFFDE',
+  '--warn-ink': '#091A33',
+  '--warn-edge': '#D6E0EF',
   '--shadow-pop': '0 1px 2px rgba(9, 26, 51, 0.06), 0 8px 24px rgba(9, 26, 51, 0.12)',
   'color-scheme': 'light',
 };
@@ -139,7 +145,14 @@ export const DARK = {
   '--focus': '#2B7FFF',
   '--ok': '#00BC7D',
   '--ok-wash': '#004F3B',
-  '--warn-wash': '#432004',
+  // Inverted for dark rather than re-tinted. A pale yellow fill on navy is a
+  // glare, so the same Light yellow becomes the ink instead, at 16.93:1 on
+  // --surface-sunk. The previous value was the design system's caution-dark
+  // #432004, which is amber, and amber is out of bounds on customer-facing
+  // work; the core palette carries no amber and no red at all.
+  '--warn-wash': '#0B1B31',
+  '--warn-ink': '#FEFFDE',
+  '--warn-edge': '#FEFFDE',
   '--shadow-pop': '0 12px 32px rgba(2, 9, 19, 0.66)',
   'color-scheme': 'dark',
 };

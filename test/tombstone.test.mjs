@@ -110,3 +110,47 @@ test('it still renders when only a technical name was ever recorded', () => {
   const page = render({ lastKnown: { name: null, technical: 'MCOSMS2' } });
   assert.match(page, /<h1>MCOSMS2<\/h1>/);
 });
+
+/* ---------- reclassified, not removed ---------- */
+
+// MCOSMS2 verbatim. It was a SKU in Microsoft's markdown for about a
+// fortnight, from 3 to 19 August 2026, and is now a service plan inside
+// MCOPSTN2 carrying the very same GUID. "Microsoft removed this" is false
+// there, and where the identifier went is the useful answer.
+const reclassified = {
+  kind: 'servicePlan',
+  href: '/service-plan/mcosms2',
+  name: 'DOMESTIC AND INTERNATIONAL CALLING PLAN',
+};
+
+test('a reclassified identifier says where it went, not that it was removed', () => {
+  const page = render({ nowPublishedAs: reclassified });
+  assert.match(page, /no longer publishes this as a SKU/);
+  assert.ok(!/removed this SKU from its licensing reference/.test(page), 'that claim would be false');
+  assert.ok(page.includes('/service-plan/mcosms2'), 'and it links to what the GUID is now');
+  assert.ok(page.includes('DOMESTIC AND INTERNATIONAL CALLING PLAN'));
+});
+
+test('the chip and title follow the same distinction', () => {
+  const page = render({ nowPublishedAs: reclassified });
+  assert.match(page, /chip-retired">No longer a SKU</);
+  const title = /<title>([^<]*)<\/title>/.exec(page)[1];
+  assert.ok(title.startsWith('No longer a SKU'), title);
+  assert.ok(title.length <= 60);
+});
+
+test('a reclassified page does not tell anyone to reassign anything', () => {
+  const page = render({ nowPublishedAs: reclassified });
+  assert.match(page, /Nothing needs to be reassigned/);
+  assert.ok(
+    !/publishes no replacement mapping/.test(page),
+    'there plainly is a replacement, so the withdrawal wording must not appear'
+  );
+});
+
+test('a genuine withdrawal keeps the original wording', () => {
+  const page = render();
+  assert.match(page, /removed this SKU from its licensing reference/);
+  assert.match(page, /publishes no replacement mapping/);
+  assert.ok(!/No longer a SKU/.test(page));
+});
