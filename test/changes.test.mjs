@@ -1,0 +1,125 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { isPublishable, describe as describeEvent, groupByDate, renderChangesPage } from '../src/render/page-changes.mjs';
+
+const ev = (over) => ({ date: '2026-08-19', type: 'sku-added', guid: 'g1', id: 'SPE_E5', name: 'Microsoft 365 E5', ...over });
+
+/* ---------- what never reaches the page ---------- */
+
+// In September 2022 Microsoft retitled 90 SKUs from ALL CAPS to Title Case in
+// one editorial pass. 231 of the 1,754 events are of that kind, and publishing
+// them would bury the real changes and read as machine-generated.
+test('editorial retitlings are not published', () => {
+  assert.equal(isPublishable(ev({ type: 'sku-retitled' })), false);
+  assert.equal(isPublishable(ev({ type: 'plan-retitled' })), false);
+  assert.equal(isPublishable(ev({ type: 'sku-renamed' })), true);
+  assert.equal(isPublishable(ev({ type: 'plan-renamed' })), true);
+});
+
+/* ---------- how each event reads ---------- */
+
+test('every published event type has wording', () => {
+  for (const type of ['sku-added', 'sku-removed', 'sku-renamed', 'sku-to-plan', 'sku-from-plan', 'plan-added', 'plan-removed', 'plan-renamed']) {
+    const shape = describeEvent(ev({ type }));
+    assert.ok(shape && shape.label, type);
+    assert.ok(shape.group === 'sku' || shape.group === 'plan', type);
+  }
+});
+
+// MCOPSTN_5 was documented from March 2021, removed in May 2024, came back in
+// March 2026, went again that August and returned weeks later. Calling the
+// last of those "Added" would contradict the "First documented" line on its
+// own page.
+test('a SKU that was documented before is said to have returned', () => {
+  assert.equal(describeEvent(ev({ date: '2026-08-19' }), '2021-03-17').label, 'Returned');
+  assert.equal(describeEvent(ev({ date: '2026-08-19' }), '2026-08-19').label, 'Added');
+  assert.equal(describeEvent(ev({ date: '2026-08-19' }), undefined).label, 'Added');
+});
+
+test('a reclassification reads as what it is, not as a removal', () => {
+  assert.equal(describeEvent(ev({ type: 'sku-to-plan' })).label, 'Became a service plan');
+  assert.equal(describeEvent(ev({ type: 'sku-from-plan' })).label, 'Became a SKU');
+});
+
+/* ---------- ordering ---------- */
+
+test('days run newest first', () => {
+  const days = groupByDate([
+    ev({ date: '2021-05-21', guid: 'a' }),
+    ev({ date: '2026-08-19', guid: 'b' }),
+    ev({ date: '2023-12-20', guid: 'c' }),
+  ]);
+  assert.deepEqual(days.map((d) => d.date), ['2026-08-19', '2023-12-20', '2021-05-21']);
+});
+
+// Service plan events outnumber SKU events 54 to 46, so a flat list would bury
+// the headline on any busy day.
+test('within a day, SKUs come before service plans', () => {
+  const [day] = groupByDate([
+    ev({ type: 'plan-added', guid: 'p1', name: 'Aaa Plan' }),
+    ev({ type: 'sku-added', guid: 's1', name: 'Zzz SKU' }),
+  ]);
+  assert.deepEqual(day.items.map((i) => i.group), ['sku', 'plan']);
+});
+
+test('events of the same kind are ordered by name, not by input order', () => {
+  const [day] = groupByDate([
+    ev({ guid: 'b', name: 'Zebra' }),
+    ev({ guid: 'a', name: 'Alpha' }),
+  ]);
+  assert.deepEqual(day.items.map((i) => i.name), ['Alpha', 'Zebra']);
+});
+
+test('an unpublishable event is dropped rather than emptying its day', () => {
+  const days = groupByDate([
+    ev({ date: '2022-09-01', type: 'sku-retitled', guid: 'a' }),
+    ev({ date: '2022-09-01', type: 'sku-added', guid: 'b', name: 'Real' }),
+  ]);
+  assert.equal(days.length, 1);
+  assert.equal(days[0].items.length, 1);
+});
+
+/* ---------- the page ---------- */
+
+const meta = { document: { lastUpdated: '2026-08-19' } };
+const assets = { styles: '/a.css', app: '/a.js', filter: '/f.js', search: '/s.js' };
+const years = [{ year: '2026', total: 78 }, { year: '2025', total: 110 }];
+
+test('a row links to the entity when it still has a page, and reads plainly when not', () => {
+  const days = groupByDate([ev({ guid: 'live' }), ev({ guid: 'gone', name: 'Vanished Thing' })]);
+  const page = renderChangesPage({
+    year: null, days, total: 2, years,
+    resolve: (guid) => (guid === 'live' ? { href: '/sku/spe_e5' } : null),
+    meta, assets,
+  });
+  assert.match(page, /href="\/sku\/spe_e5"/);
+  assert.match(page, /Vanished Thing/);
+  assert.ok(!/href="null"|href="undefined"/.test(page), 'never a broken link');
+});
+
+test('a renamed row shows what it is now and what it was', () => {
+  const days = groupByDate([
+    ev({ type: 'sku-renamed', from: 'Office 365 Advanced Threat Protection', to: 'Microsoft Defender for Office 365' }),
+  ]);
+  const page = renderChangesPage({ year: null, days, total: 1, years, resolve: () => null, meta, assets });
+  assert.match(page, /Microsoft Defender for Office 365/);
+  assert.match(page, /was Office 365 Advanced Threat Protection/);
+});
+
+test('a year page is canonical to itself and says which year it is', () => {
+  const page = renderChangesPage({ year: '2023', days: [], total: 0, years, resolve: () => null, meta, assets });
+  assert.match(page, /rel="canonical" href="https:\/\/sku2name\.com\/changes\/2023\/"/);
+  assert.match(page, /licensing changes in 2023/i);
+});
+
+test('an empty period says so rather than rendering a bare heading', () => {
+  const page = renderChangesPage({ year: '2020', days: [], total: 0, years, resolve: () => null, meta, assets });
+  assert.match(page, /no changes in this period/i);
+});
+
+test('the page states that dates are documentation dates', () => {
+  // The distinction matters: these are the days Microsoft's reference changed,
+  // not the days products launched or were withdrawn.
+  const page = renderChangesPage({ year: null, days: [], total: 0, years, resolve: () => null, meta, assets });
+  assert.match(page, /not\s+necessarily when a product launched/i);
+});

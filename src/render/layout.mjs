@@ -101,6 +101,7 @@ function header(activePath) {
         ${link('/', 'Lookup')}
         ${link('/browse/skus/', 'All SKUs')}
         ${link('/browse/service-plans/', 'All service plans')}
+        ${link('/changes/', 'Changes')}
         ${link('/about/', 'About')}
         ${link('/data/', 'Data')}
         <a href="${SITE.github}" rel="noopener">GitHub</a>

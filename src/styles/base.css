@@ -592,6 +592,60 @@ a.chip:hover {
   color: var(--text-faint);
 }
 
+/* ---------- changes ---------- */
+
+.change-day {
+  margin-top: var(--sp-5);
+}
+.change-date {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: .02em;
+  padding-bottom: var(--sp-2);
+  border-bottom: var(--bw) solid var(--border);
+}
+.change-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* A fixed label column so the verbs line up and the page can be scanned by
+   what happened rather than read line by line. It collapses below the single
+   breakpoint, where two columns leave nothing for the name. */
+.change {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0 var(--sp-3);
+  padding: var(--sp-2) 0;
+  border-bottom: var(--bw) solid var(--border);
+}
+.change-kind {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+.change-what code {
+  color: var(--text-muted);
+}
+.change-from {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+.change-years {
+  margin-top: var(--sp-6);
+}
+.change-count {
+  font-size: var(--fs-xs);
+  color: var(--text-faint);
+}
+
+@media (min-width: 40rem) {
+  .change {
+    grid-template-columns: 11rem 1fr;
+  }
+}
+
 /* ---------- data table ---------- */
 
 .table-wrap {

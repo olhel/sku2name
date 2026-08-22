@@ -65,6 +65,7 @@ Prefer these over crawling the HTML.
 - [Microsoft 365 E3](${o}/sku/spe_e3)
 - [Office 365 E3](${o}/sku/enterprisepack)
 - [Exchange Online Plan 2](${o}/service-plan/exchange_s_enterprise): a representative service plan page, showing every SKU that includes it
+- [Licensing changes](${o}/changes/): SKUs and service plans Microsoft has added, withdrawn or renamed, dated, back to March 2021. Microsoft publishes no changelog for this reference, so it is reconstructed from the document's own revision history.
 - [About](${o}/about/): what it is, and what it deliberately does not do
 
 ## URL patterns

@@ -40,6 +40,7 @@ import {
 } from '../src/render/page-static.mjs';
 import { buildSearchIndexes } from '../src/render/search-index.mjs';
 import { renderSitemaps } from '../src/render/sitemap.mjs';
+import { renderChangesPage, groupByDate, isPublishable } from '../src/render/page-changes.mjs';
 import { renderRobots, renderLlmsTxt } from '../src/render/robots.mjs';
 import { renderNoticeText } from '../src/render/attribution.mjs';
 
@@ -247,6 +248,56 @@ async function main() {
     }
   }
 
+  // --- changes -------------------------------------------------------------
+  const changePaths = [];
+  if (history?.events?.length) {
+    // A GUID can point at a live page, or at a tombstone if Microsoft withdrew
+    // it, or at nothing when it never got a page of its own. All three happen,
+    // so a row degrades to plain text rather than to a broken link.
+    const tombstoneByGuid = new Map(tombstonePaths.map((entry) => [entry.guid, entry.path]));
+    const resolve = (guid) => {
+      const sku = skuById.get(guid);
+      if (sku) return { href: skuPath(sku) };
+      const plan = planById.get(guid);
+      if (plan) return { href: planPath(plan) };
+      const tombstone = tombstoneByGuid.get(guid);
+      return tombstone ? { href: tombstone } : null;
+    };
+
+    const publishable = history.events.filter(isPublishable);
+    const byYear = new Map();
+    for (const event of publishable) {
+      const year = event.date.slice(0, 4);
+      if (!byYear.has(year)) byYear.set(year, []);
+      byYear.get(year).push(event);
+    }
+    const years = [...byYear.entries()]
+      .map(([year, list]) => ({ year, total: list.length }))
+      .sort((a, b) => byCodeUnit(b.year, a.year));
+
+    // The rolling window is measured back from the newest event rather than
+    // from a clock, so the build stays deterministic and a quiet fortnight
+    // does not silently empty the page.
+    const newest = publishable.reduce((max, e) => (e.date > max ? e.date : max), '');
+    const cutoff = `${Number(newest.slice(0, 4)) - 1}${newest.slice(4)}`;
+    const recent = publishable.filter((event) => event.date > cutoff);
+
+    for (const [year, events] of [[null, recent], ...byYear.entries()]) {
+      const page = renderChangesPage({
+        year,
+        days: groupByDate(events, history.firstSeen),
+        total: events.length,
+        years,
+        resolve,
+        meta,
+        assets,
+      });
+      const path = year ? `/changes/${year}/` : '/changes/';
+      changePaths.push(path);
+      await emitPage(path, page, pages);
+    }
+  }
+
   // --- browse ------------------------------------------------------------
   const skuItems = skus
     .map((sku) => ({
@@ -312,7 +363,7 @@ async function main() {
   await emit('data/id-map.json', compactStringify(buildIdMap({ skus, servicePlans, tombstonePaths })));
 
   const canonicalPaths = pages.map((page) => page.path);
-  for (const [name, xml] of Object.entries(renderSitemaps({ skus, servicePlans, meta, extraPaths: ['/', '/browse/skus/', '/browse/service-plans/', '/about/', '/data/', '/llm/', ...disambiguationPaths, ...tombstonePaths.map((t) => t.path)] }))) {
+  for (const [name, xml] of Object.entries(renderSitemaps({ skus, servicePlans, meta, extraPaths: ['/', '/browse/skus/', '/browse/service-plans/', '/about/', '/data/', '/llm/', ...disambiguationPaths, ...tombstonePaths.map((t) => t.path), ...changePaths] }))) {
     await emit(name, xml);
   }
   await emit('robots.txt', renderRobots());
