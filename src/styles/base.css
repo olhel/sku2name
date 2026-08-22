@@ -464,7 +464,10 @@ h1 {
   margin-top: var(--sp-2);
   color: var(--text-muted);
   font-size: var(--fs-md);
-  max-width: var(--w-prose);
+  /* No reading measure here. The long-form pages set their own 720px column
+     and already override this, so the cap only ever reached the data-dense
+     pages, where the lede is a sentence or two above a full-width table and a
+     587px column just looks stranded. A measure is for reading at length. */
 }
 
 h2 {
@@ -605,6 +608,10 @@ a.chip:hover {
   font-size: var(--fs-sm);
   font-weight: var(--fw-bold);
   color: var(--text);
+  /* scope="rowgroup" matches neither of the table's alignment rules, so
+     without this it takes the browser default for a th and centres itself in
+     the middle of a 1,000px row. */
+  text-align: left;
 }
 .data.changes .change-day .meta {
   display: inline;
@@ -613,14 +620,29 @@ a.chip:hover {
 }
 /* Body cells only. Unscoped, this outranks the thead rule on specificity and
    the "Change" heading renders a size larger than the one beside it. */
-.data.changes td.col-change {
+/* Shrink-to-fit, so the verb column is as wide as its longest label and no
+   wider. Left to itself the table gave it 231px to hold 54px of "Renamed",
+   pushing every name a quarter of the way across the page. */
+.data.changes .col-type,
+.data.changes .col-change {
+  width: 1%;
   white-space: nowrap;
+}
+/* The same badge the search results use, so SKU against service plan reads
+   one way everywhere. It is a flex child there and a table cell here. */
+.data.changes .opt-badge {
+  display: inline-block;
+}
+.data.changes td.col-change {
   color: var(--text-muted);
   font-size: var(--fs-sm);
 }
 .change-years {
   margin-top: var(--sp-4);
   font-size: var(--fs-sm);
+}
+.lede + .chip-note {
+  margin-top: var(--sp-2);
 }
 .change-count {
   font-size: var(--fs-xs);

@@ -149,6 +149,9 @@ function eventRow(event, resolve) {
   const title = shown || event.id || event.guid;
 
   return html`<tr>
+      <td class="col-type">
+        <span class="opt-badge">${event.group === 'sku' ? 'SKU' : 'PLAN'}</span>
+      </td>
       <td class="col-change">${event.label}</td>
       <th scope="row">
         ${target
@@ -208,6 +211,7 @@ export function renderChangesPage({ year, days, total, years, resolve, meta, ass
             </caption>
             <thead>
               <tr>
+                <th scope="col" class="col-type">Type</th>
                 <th scope="col" class="col-change">Change</th>
                 <th scope="col">What changed</th>
               </tr>
@@ -215,7 +219,7 @@ export function renderChangesPage({ year, days, total, years, resolve, meta, ass
             ${days.map(
               (day) => html`<tbody>
                 <tr class="change-day">
-                  <th scope="rowgroup" colspan="2">
+                  <th scope="rowgroup" colspan="3">
                     <time datetime="${day.date}">${formatDate(day.date)}</time>
                     <span class="meta">${formatNumber(day.items.length)} change${day.items.length === 1 ? '' : 's'}</span>
                   </th>

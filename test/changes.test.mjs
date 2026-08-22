@@ -192,3 +192,34 @@ test('renames are never cancelled', () => {
   ];
   assert.deepEqual(netChanges(events).map((e) => e.type), ['sku-renamed']);
 });
+
+/* ---------- telling a SKU from a service plan ---------- */
+
+// Without this the row says "Renamed: Microsoft Teams Calling Plan
+// pay-as-you-go" and the reader cannot tell which of the two things it is
+// without clicking through. Plans outnumber SKUs in the feed, so it is not a
+// rare ambiguity.
+test('each row says whether it is a SKU or a service plan', () => {
+  const days = groupByDate([
+    ev({ type: 'sku-renamed', guid: 's1', from: 'A', to: 'B' }),
+    ev({ type: 'plan-renamed', guid: 'p1', from: 'C', to: 'D' }),
+  ]);
+  const page = renderChangesPage({ year: null, days, total: 2, years, resolve: () => null, meta, assets });
+  assert.match(page, /class="opt-badge">SKU</);
+  assert.match(page, /class="opt-badge">PLAN</);
+});
+
+test('the badge follows the event kind, not the wording', () => {
+  // "Became a service plan" is a SKU event: the row is about the thing that
+  // stopped being a SKU, so it must not be badged PLAN.
+  const [day] = groupByDate([ev({ type: 'sku-to-plan', guid: 'g1' })]);
+  assert.equal(day.items[0].group, 'sku');
+});
+
+test('the date band spans every column', () => {
+  const days = groupByDate([ev({})]);
+  const page = renderChangesPage({ year: null, days, total: 1, years, resolve: () => null, meta, assets });
+  const colspan = /<th scope="rowgroup" colspan="(\d+)"/.exec(page)[1];
+  const columns = (page.match(/<th scope="col"/g) || []).length;
+  assert.equal(Number(colspan), columns, 'a short band would leave a gap in the row');
+});
