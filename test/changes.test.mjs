@@ -313,3 +313,28 @@ test('the index entry carries the newest date inside each child', async () => {
   });
   assert.match(out['sitemap.xml'], /sitemap-skus\.xml<\/loc>\s*<lastmod>2024-01-19</);
 });
+
+/* ---------- Dataset structured data ---------- */
+
+// Search Console reported "missing field license" on /data/ on 21 August 2026.
+// Recommended rather than required, but a dataset should say what may be done
+// with it, and this one has an unambiguous answer.
+test('the Dataset markup states its licence, price and version', async () => {
+  const { renderDataPage } = await import('../src/render/page-static.mjs');
+  const page = renderDataPage({
+    meta: {
+      document: { lastUpdated: '2026-08-19' },
+      datasetHash: 'sha256:5c62b44e5b01a16ce260fc50c528b2262',
+      sources: { markdown: { url: 'https://example.com/a.md' }, csv: { url: 'https://example.com/b.csv' } },
+    },
+    assets,
+    counts: { skus: 620, servicePlans: 797, edges: 6000, plansWithAliases: 180, plansWithoutFriendlyName: 4 },
+  });
+  const blocks = [...page.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+  const flat = blocks.flatMap((b) => (Array.isArray(b) ? b : b['@graph'] || [b]));
+  const dataset = flat.find((entry) => entry['@type'] === 'Dataset');
+  assert.ok(dataset, 'the Dataset block exists');
+  assert.equal(dataset.license, 'https://opensource.org/license/mit');
+  assert.equal(dataset.isAccessibleForFree, true);
+  assert.equal(dataset.version, '5c62b44e5b01a16c', 'the dataset hash, not a build timestamp');
+});

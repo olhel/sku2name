@@ -422,7 +422,11 @@ export function renderDataPage({ meta, assets, counts }) {
         <a href="${UPSTREAM_LICENSE.repoUrl}" rel="noopener">${UPSTREAM_LICENSE.repo}</a>
         repository under the
         <a href="${UPSTREAM_LICENSE.licenseUrl}" rel="noopener">MIT License</a>,
-        which covers its documentation as well as its code. That license requires the copyright
+        which covers its documentation as well as its code. Unusually for a Microsoft documentation
+        repository, both its <code>LICENSE</code> and <code>LICENSE-CODE</code> are MIT rather than
+        the content being Creative Commons. sku2name reads the same table from both formats
+        Microsoft publishes: the markdown, and the CSV the markdown links to as "a CSV version of
+        this table". That license requires the copyright
         notice to travel with substantial portions of the work, so it ships with this dataset:
       </p>
       <div class="note">
@@ -454,6 +458,20 @@ export function renderDataPage({ meta, assets, counts }) {
         description: `Normalized mapping of ${counts.skus} Microsoft 365 license SKUs to ${counts.servicePlans} service plans, merged from Microsoft's published markdown and CSV references.`,
         url: canonical('/data/'),
         creator: { '@type': 'Organization', name: 'Bsure', url: 'https://www.bsure.io/' },
+        // Search Console flagged this as missing on 21 August 2026. It is a
+        // recommended field rather than a required one, but it is also a
+        // question a dataset should answer, and this one has an unambiguous
+        // answer: MIT both ways. Microsoft's reference is MIT, which is why
+        // NOTICE.txt ships with the data, and sku2name's own additions are MIT
+        // too. The prose section on this page has said so all along; the
+        // machine-readable copy simply did not.
+        license: 'https://opensource.org/license/mit',
+        // Both trivially true and worth stating: Google recommends it, and no
+        // sign-in or tenant is the whole point of the tool.
+        isAccessibleForFree: true,
+        // The dataset hash, so a consumer can tell two snapshots apart without
+        // diffing them. Changes only when the data changes, never on a rebuild.
+        version: (meta.datasetHash || '').replace('sha256:', '').slice(0, 16) || undefined,
         isBasedOn: [markdown.url, csv.url].filter(Boolean),
         distribution: [
           { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: canonical('/data/skus.json') },

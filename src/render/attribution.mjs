@@ -16,6 +16,13 @@ export const UPSTREAM_LICENSE = {
   repo: 'MicrosoftDocs/entra-docs',
   repoUrl: 'https://github.com/MicrosoftDocs/entra-docs',
   licenseUrl: 'https://github.com/MicrosoftDocs/entra-docs/blob/main/LICENSE',
+  // Checked on 23 August 2026 rather than assumed. Most MicrosoftDocs repos
+  // license their content under CC BY 4.0 and only their code under MIT. This
+  // one carries both LICENSE and LICENSE-CODE and both are plain MIT, with no
+  // Creative Commons clause in either and nothing contradicting it in the
+  // README, so MIT is right here even though it would not be for a sibling repo.
+  csvUrl:
+    'https://download.microsoft.com/download/e/3/e/e3e9faf2-f28b-490a-9ada-c6089a1fc5b0/Product%20names%20and%20service%20plan%20identifiers%20for%20licensing.csv',
 };
 
 export const MIT_NOTICE = `MIT License
@@ -46,13 +53,19 @@ export function renderNoticeText({ syncedLabel = null } = {}) {
 ==================================
 
 The Microsoft 365 licensing data published by sku2name is derived from
-Microsoft's product names and service plan identifiers reference:
+Microsoft's product names and service plan identifiers reference, which
+Microsoft publishes in two formats:
 
   ${UPSTREAM_LICENSE.repoUrl}
   docs/identity/users/licensing-service-plan-reference.md
+
+  ${UPSTREAM_LICENSE.csvUrl}
 ${syncedLabel ? `\n  Synced ${syncedLabel}\n` : ''}
 That documentation is licensed by ${UPSTREAM_LICENSE.holder} under the MIT
-License, reproduced in full below as that license requires.
+License, reproduced in full below as that license requires. The CSV is not in
+the repository, but the reference introduces it as "a CSV version of this
+table" and links to it, so it is the same table in another format rather than
+a separate work.
 
 sku2name adds its own derived material on top of it: the reverse index from
 service plans to SKUs, similarity between SKUs, canonical name selection, and
