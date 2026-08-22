@@ -120,3 +120,9 @@ jobs:
       # A called workflow does not inherit the caller's permissions, so the
       # OIDC token the deploy job needs has to be granted here too.
       id-token: write
+    # Nor does it inherit secrets, which is the half that was missed. Without
+    # this, azure/login gets no client-id or tenant-id and fails with "Not all
+    # values are present", so every scheduled refresh from 20 to 22 August
+    # committed its data and then failed to deploy it. The data was correct in
+    # git and stale in production, which is the worst shape for that to be in.
+    secrets: inherit
