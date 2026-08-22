@@ -223,3 +223,36 @@ test('the date band spans every column', () => {
   const columns = (page.match(/<th scope="col"/g) || []).length;
   assert.equal(Number(colspan), columns, 'a short band would leave a gap in the row');
 });
+
+/* ---------- the sitewide footer ---------- */
+
+test('the footer carries the change count and links to it', async () => {
+  const { renderPage } = await import('../src/render/layout.mjs');
+  const page = renderPage({
+    title: 'x', description: 'x', path: '/', body: '', assets,
+    syncedLabel: '19 Aug 2026',
+    history: { trackedFrom: '2021-03-17', recentCount: 51 },
+  });
+  assert.match(page, /Microsoft made\s*<a href="\/changes\/">51 changes in the last 12 months<\/a>/);
+});
+
+test('one change is not "1 changes"', async () => {
+  const { renderPage } = await import('../src/render/layout.mjs');
+  const page = renderPage({
+    title: 'x', description: 'x', path: '/', body: '', assets,
+    syncedLabel: '19 Aug 2026', history: { recentCount: 1 },
+  });
+  assert.match(page, /1 change in the last 12 months/);
+});
+
+test('a quiet year says nothing rather than advertising zero', async () => {
+  const { renderPage } = await import('../src/render/layout.mjs');
+  for (const history of [{ recentCount: 0 }, null]) {
+    const page = renderPage({
+      title: 'x', description: 'x', path: '/', body: '', assets,
+      syncedLabel: '19 Aug 2026', history,
+    });
+    assert.ok(!/in the last 12 months/.test(page), JSON.stringify(history));
+    assert.match(page, /synced 19 Aug 2026/, 'the sync line still renders');
+  }
+});

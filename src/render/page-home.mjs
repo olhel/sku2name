@@ -77,6 +77,7 @@ export function renderHomePage({ meta, assets, counts }) {
     scripts: [assets.search],
     syncedIso: meta.document?.lastUpdated,
     syncedLabel: synced,
+    history: meta.history,
     jsonLdBlocks: [
       {
         '@context': 'https://schema.org',

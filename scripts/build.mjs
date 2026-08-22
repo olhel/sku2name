@@ -103,9 +103,25 @@ async function main() {
     readFile(join(DATA, 'slug-registry.json'), 'utf8').then(JSON.parse),
   ]);
 
+  // Computed before anything renders, because the footer on all 1,433 pages
+  // carries the count and links to /changes/. Deriving it here rather than
+  // inside the changes block is what stops the two disagreeing.
+  //
   // trackedFrom lets a page tell "first appeared on this date" apart from
-  // "was already there when our history starts", which is true of 321 entities.
-  meta.history = history ? { trackedFrom: history.trackedFrom } : null;
+  // "was already there when our history starts", true of 321 entities.
+  //
+  // The rolling window is measured back from the newest event rather than from
+  // a clock, so the build stays deterministic and a quiet fortnight does not
+  // silently empty the page.
+  const changeEvents = history?.events?.length ? netChanges(history.events.filter(isPublishable)) : [];
+  const newestChange = changeEvents.reduce((max, event) => (event.date > max ? event.date : max), '');
+  const changeCutoff = newestChange
+    ? `${Number(newestChange.slice(0, 4)) - 1}${newestChange.slice(4)}`
+    : '';
+  const recentChanges = changeEvents.filter((event) => event.date > changeCutoff);
+  meta.history = history
+    ? { trackedFrom: history.trackedFrom, recentCount: recentChanges.length }
+    : null;
 
   await rm(DIST, { recursive: true, force: true });
   await copyDir(join(ROOT, 'public'), DIST);
@@ -264,9 +280,8 @@ async function main() {
       return tombstone ? { href: tombstone } : null;
     };
 
-    const publishable = netChanges(history.events.filter(isPublishable));
     const byYear = new Map();
-    for (const event of publishable) {
+    for (const event of changeEvents) {
       const year = event.date.slice(0, 4);
       if (!byYear.has(year)) byYear.set(year, []);
       byYear.get(year).push(event);
@@ -275,14 +290,7 @@ async function main() {
       .map(([year, list]) => ({ year, total: list.length }))
       .sort((a, b) => byCodeUnit(b.year, a.year));
 
-    // The rolling window is measured back from the newest event rather than
-    // from a clock, so the build stays deterministic and a quiet fortnight
-    // does not silently empty the page.
-    const newest = publishable.reduce((max, e) => (e.date > max ? e.date : max), '');
-    const cutoff = `${Number(newest.slice(0, 4)) - 1}${newest.slice(4)}`;
-    const recent = publishable.filter((event) => event.date > cutoff);
-
-    for (const [year, events] of [[null, recent], ...byYear.entries()]) {
+    for (const [year, events] of [[null, recentChanges], ...byYear.entries()]) {
       const page = renderChangesPage({
         year,
         days: groupByDate(events, history.firstSeen),

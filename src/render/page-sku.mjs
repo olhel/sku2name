@@ -93,6 +93,7 @@ export function renderSkuPage({ sku, plans, similar, meta, assets }) {
     scripts: planCount > 12 ? [assets.filter] : [],
     syncedIso: meta.document?.lastUpdated,
     syncedLabel: formatDate(meta.document?.lastUpdated),
+    history: meta.history,
     jsonLdBlocks: [
       {
         '@context': 'https://schema.org',

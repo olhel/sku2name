@@ -116,10 +116,21 @@ function header(activePath) {
 </header>`;
 }
 
-function footer(syncedLabel) {
+function footer(syncedLabel, history) {
+  // The count is the same rolling window /changes/ itself shows, computed once
+  // in the build, so the footer can never advertise a number the page it links
+  // to disagrees with. Omitted entirely rather than printing a zero: "0
+  // changes" reads like something is broken.
+  const recent = history?.recentCount;
   return html`<footer class="site-footer">
   <div class="wrap">
-    <p>Data sourced from Microsoft Learn${syncedLabel ? raw(`, synced ${esc(syncedLabel)}`) : ''}.</p>
+    <p>
+      Data sourced from Microsoft Learn${syncedLabel ? raw(`, synced ${esc(syncedLabel)}`) : ''}.
+      ${recent
+        ? html`Microsoft made
+            <a href="/changes/">${formatNumber(recent)} change${recent === 1 ? '' : 's'} in the last 12 months</a>.`
+        : ''}
+    </p>
     <p>
       sku2name is an independent tool, not affiliated with or endorsed by Microsoft.
       Microsoft 365 and Microsoft Entra are trademarks of Microsoft Corporation.
@@ -145,6 +156,7 @@ export function renderPage({
   scripts = [],
   syncedIso = null,
   syncedLabel = null,
+  history = null,
   extraHead = null,
 }) {
   return `<!doctype html>
@@ -160,7 +172,7 @@ ${header(path)}
 ${body}
   </div>
 </main>
-${footer(syncedLabel)}
+${footer(syncedLabel, history)}
 <p id="live-status" role="status" class="vh"></p>
 <script type="module" src="${esc(assets.app)}" defer></script>
 ${scripts.map((src) => `<script type="module" src="${esc(src)}" defer></script>`).join('\n')}

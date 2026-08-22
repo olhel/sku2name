@@ -242,5 +242,6 @@ export function renderChangesPage({ year, days, total, years, resolve, meta, ass
     assets,
     syncedIso: meta.document?.lastUpdated,
     syncedLabel: formatDate(meta.document?.lastUpdated),
+    history: meta.history,
   });
 }

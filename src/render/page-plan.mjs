@@ -119,6 +119,7 @@ export function renderPlanPage({ plan, skus, conflicts, meta, assets }) {
     scripts: skuCount > 12 ? [assets.filter] : [],
     syncedIso: meta.document?.lastUpdated,
     syncedLabel: formatDate(meta.document?.lastUpdated),
+    history: meta.history,
     jsonLdBlocks: [
       {
         '@context': 'https://schema.org',

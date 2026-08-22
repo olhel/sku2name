@@ -8,6 +8,7 @@ import { UPSTREAM_LICENSE } from './attribution.mjs';
 const common = (meta) => ({
   syncedIso: meta.document?.lastUpdated,
   syncedLabel: formatDate(meta.document?.lastUpdated),
+  history: meta.history,
 });
 
 /* ---------------------------------------------------------------- browse */
