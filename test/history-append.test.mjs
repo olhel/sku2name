@@ -129,3 +129,53 @@ test('snapshotOfParsed reduces a parse the same way for both callers', () => {
   // different names in different SKUs does not look renamed next refresh.
   assert.equal(out.plans.get('p1').name, 'Exchange Online (Plan 2)');
 });
+
+/* ---------- source-meta stability ---------- */
+
+// The refresh workflow decides whether to commit with `git diff --quiet --
+// data/`. ingest used to stamp a fresh fetchedAt on every run, which nothing
+// reads, so data/ differed every night: it committed and redeployed the whole
+// container daily over a byte-identical site, and a real Microsoft change was
+// indistinguishable from a no-op in the log.
+//
+// This mirrors the rule ingest.mjs applies. Kept as a test because the
+// consequence of it silently reverting is a daily deploy nobody notices.
+const datasetMoved = (previous, next) =>
+  !previous ||
+  previous.datasetHash !== next.datasetHash ||
+  previous.document?.lastUpdated !== next.document?.lastUpdated ||
+  previous.document?.msDate !== next.document?.msDate;
+
+const meta = (over = {}) => ({
+  datasetHash: 'sha256:abc',
+  document: { lastUpdated: '2026-08-19', msDate: '2026-08-18' },
+  fetchedAt: '2026-08-23T05:46:41.443Z',
+  ...over,
+});
+
+test('a run that changed nothing but the clock does not count as a change', () => {
+  const before = meta();
+  const after = meta({ fetchedAt: '2026-08-24T05:46:41.443Z' });
+  assert.equal(datasetMoved(before, after), false);
+});
+
+test('a prose-only upstream edit does not count either', () => {
+  // It moves the source file's hash and byte count while changing no licensing
+  // fact, and the build plan is explicit that it must not cause a redeploy.
+  const before = meta({ sources: { markdown: { contentHash: 'sha256:aaa', bytes: 880000 } } });
+  const after = meta({ sources: { markdown: { contentHash: 'sha256:bbb', bytes: 880123 } } });
+  assert.equal(datasetMoved(before, after), false);
+});
+
+test('a real data change does count', () => {
+  assert.equal(datasetMoved(meta(), meta({ datasetHash: 'sha256:xyz' })), true);
+});
+
+test('either of Microsoft own document dates moving counts', () => {
+  assert.equal(datasetMoved(meta(), meta({ document: { lastUpdated: '2026-09-01', msDate: '2026-08-18' } })), true);
+  assert.equal(datasetMoved(meta(), meta({ document: { lastUpdated: '2026-08-19', msDate: '2026-09-01' } })), true);
+});
+
+test('a first run with nothing committed always writes', () => {
+  assert.equal(datasetMoved(null, meta()), true);
+});

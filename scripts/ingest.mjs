@@ -182,7 +182,33 @@ async function main() {
   await writeAtomic(join(DATA_DIR, 'service-plans.json'), stableStringify(dataset.servicePlans));
   await writeAtomic(join(DATA_DIR, 'incompatibility-groups.json'), stableStringify(dataset.incompatibilityGroups));
   await writeAtomic(join(DATA_DIR, 'slug-registry.json'), stableStringify(dataset.slugRegistry));
-  await writeAtomic(join(DATA_DIR, 'source-meta.json'), stableStringify(sourceMeta));
+  // Only write source-meta when the dataset it describes actually moved.
+  //
+  // fetchedAt is a fresh timestamp on every run and nothing reads it, so
+  // writing it unconditionally made data/ differ every single night. The
+  // refresh workflow decides whether to commit with `git diff --quiet -- data/`,
+  // so it committed and redeployed the whole container daily over a byte
+  // identical site, and a real Microsoft change looked no different in the log
+  // from a no-op.
+  //
+  // The same applies to the source hashes and byte counts: a prose-only edit
+  // upstream changes those while changing no licensing fact, and the build plan
+  // is explicit that such an edit must produce neither a commit nor a redeploy.
+  //
+  // The trigger is the one the plan specified: the dataset hash, which excludes
+  // every timestamp, or either of Microsoft's own document dates.
+  const previousMeta = await readJsonIfPresent(join(DATA_DIR, 'source-meta.json'), null);
+  const datasetMoved =
+    !previousMeta ||
+    previousMeta.datasetHash !== sourceMeta.datasetHash ||
+    previousMeta.document?.lastUpdated !== sourceMeta.document?.lastUpdated ||
+    previousMeta.document?.msDate !== sourceMeta.document?.msDate;
+
+  if (datasetMoved) {
+    await writeAtomic(join(DATA_DIR, 'source-meta.json'), stableStringify(sourceMeta));
+  } else {
+    console.log('  meta     unchanged, leaving source-meta.json alone');
+  }
 
   // Extend the changelog. Without this /changes/ would freeze on the day the
   // backfill ran while still looking live, which is worse than not having it.
