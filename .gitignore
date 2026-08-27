@@ -13,3 +13,9 @@ infra/DEPLOY.md
 # same call as infra/DEPLOY.md. Untracking does not remove what is already in
 # the history.
 docs/
+
+# Grafana board for the traffic dashboard. Binds the Log Analytics workspace by
+# full resource ID, because the subscription/resource-group/workspace pickers
+# default to the wrong resource group and open on "No data". Account-specific
+# plumbing, so the same call as infra/DEPLOY.md.
+infra/grafana/
