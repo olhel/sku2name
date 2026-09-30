@@ -1,9 +1,9 @@
 {
   "counts": {
     "disambiguationPages": 2,
-    "edges": 6000,
+    "edges": 6001,
     "edgesFromCsvOnly": 3,
-    "edgesFromMdOnly": 29,
+    "edgesFromMdOnly": 30,
     "incompatibilityGroups": 7,
     "plansRetiredUpstream": 9,
     "plansWithAliases": 257,
@@ -14,13 +14,13 @@
     "skusFromMdOnly": 0,
     "unresolvedIncompatibilityRefs": 4
   },
-  "datasetHash": "sha256:5c62b44e5b01a16ce260fc50c528b22629febbb7bb229b2780fae2445c3c6d8d",
+  "datasetHash": "sha256:91b5d71fbe40ab0aeda6f0bc35af1f010ffdc75b0c8900021c24f5e8bca9aaee",
   "document": {
     "lastUpdated": "2026-08-19",
     "lastUpdatedRaw": "August 19, 2026",
     "msDate": "2026-08-18"
   },
-  "fetchedAt": "2026-08-23T05:46:41.443Z",
+  "fetchedAt": "2026-09-30T11:11:20.603Z",
   "quality": {
     "issues": 6,
     "quirks": 6,
@@ -40,14 +40,14 @@
     },
     "markdown": {
       "available": true,
-      "bytes": 883359,
-      "commitDate": "2026-08-19T20:37:04Z",
-      "commitSha": "e72459a77bf678215ac2ce278c39650fce762023",
+      "bytes": 883529,
+      "commitDate": "2026-09-29T13:38:12Z",
+      "commitSha": "872fba6538987b15d4c879a912f66d84fbc6c582",
       "commitShaSource": "github-api",
-      "contentHash": "sha256:904c6d9fd67a511c73ecefb32e58f87031af10ef33bfd6f721449f9a2621d2f7",
-      "etag": "W/\"37b920fe6b64a1c7d60fa9bec0e73f67094980ee0778a6e403ba22898860dd42\"",
+      "contentHash": "sha256:a80820c546ba8fb5f2d10e48c5d0fa284bb72df17b13ea40034e136e277462bf",
+      "etag": "W/\"91fb19dfcf9fcc4c7b96dbab4329a5210134f842429de403f0e33237b3579c91\"",
       "lastModified": null,
-      "normalisedHash": "sha256:6cd9f895ed5bcba9b24a3aabef856cc44d09c61358dfc59980ba9fda2c89c875",
+      "normalisedHash": "sha256:8bd6a7143d09a8c4e11ca6b7c0d998b1cd327679dfe7872c1de27abf66cc524a",
       "parsed": true,
       "path": "docs/identity/users/licensing-service-plan-reference.md",
       "repo": "MicrosoftDocs/entra-docs",

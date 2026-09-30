@@ -4435,11 +4435,15 @@
       "productName": [],
       "stringId": []
     },
+    "edgesMdOnly": [
+      "ff7b261f-d98b-415b-827c-42a3fdf015af"
+    ],
     "firstDocumented": "2023-10-06",
     "productName": "Microsoft Viva Glint",
     "renamedFrom": [],
     "servicePlanIds": [
-      "6b270342-093e-4015-8c5c-224561532fbf"
+      "6b270342-093e-4015-8c5c-224561532fbf",
+      "ff7b261f-d98b-415b-827c-42a3fdf015af"
     ],
     "skuId": "3dc7332d-f0fa-40a3-81d3-dd6b84469b78",
     "slug": "viva_glint_standalone",
