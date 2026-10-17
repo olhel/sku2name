@@ -1,7 +1,7 @@
 // Shared page components.
 
 import { html, raw, esc } from '../lib/html.mjs';
-import { SITE, formatDate, formatNumber } from './layout.mjs';
+import { SITE, formatDate, formatNumber, dataUpdatedIso } from './layout.mjs';
 
 /** Breadcrumb trail. The last item is the current page and is not a link. */
 export function breadcrumb(trail) {
@@ -32,12 +32,11 @@ export function summaryRow({ label, value, mono = true, copyId = null, plain = f
 
 /** Provenance line, placed at the point of the fact rather than in a footer. */
 export function provenance(meta) {
-  const synced = formatDate(meta.document?.lastUpdated);
+  const iso = dataUpdatedIso(meta);
+  const updated = formatDate(iso);
   return html`<p class="provenance">
-      Source: <a href="${SITE.sourceUrl}" rel="noopener">Microsoft Learn licensing reference</a>${synced
-        ? raw(
-            ` · synced <time datetime="${esc(meta.document.lastUpdated)}">${esc(synced)}</time>`
-          )
+      Source: <a href="${SITE.sourceUrl}" rel="noopener">Microsoft Learn licensing reference</a>${updated
+        ? raw(` · updated <time datetime="${esc(iso)}">${esc(updated)}</time>`)
         : ''}
     </p>`;
 }

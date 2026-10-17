@@ -4,7 +4,7 @@
 // and plan count, before any explanatory content.
 
 import { html, raw } from '../lib/html.mjs';
-import { renderPage, canonical, buildTitle, trimDescription, formatDate, formatNumber, SITE } from './layout.mjs';
+import { renderPage, canonical, buildTitle, trimDescription, formatDate, dataUpdatedIso, formatNumber, SITE } from './layout.mjs';
 import {
   breadcrumb,
   summaryRow,
@@ -91,8 +91,8 @@ export function renderSkuPage({ sku, plans, similar, meta, assets }) {
     body,
     assets,
     scripts: planCount > 12 ? [assets.filter] : [],
-    syncedIso: meta.document?.lastUpdated,
-    syncedLabel: formatDate(meta.document?.lastUpdated),
+    syncedIso: dataUpdatedIso(meta),
+    syncedLabel: formatDate(dataUpdatedIso(meta)),
     history: meta.history,
     jsonLdBlocks: [
       {

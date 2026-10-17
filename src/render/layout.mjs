@@ -125,7 +125,9 @@ function footer(syncedLabel, history) {
   return html`<footer class="site-footer">
   <div class="wrap">
     <p>
-      Data sourced from Microsoft Learn${syncedLabel ? raw(`, synced ${esc(syncedLabel)}`) : ''}.
+      Data sourced from Microsoft Learn${syncedLabel
+        ? raw(`, updated ${esc(syncedLabel)} and checked daily`)
+        : ''}.
       ${recent
         ? html`Microsoft made
             <a href="/changes/">${formatNumber(recent)} change${recent === 1 ? '' : 's'} in the last 12 months</a>.`
@@ -183,6 +185,25 @@ ${scripts.map((src) => `<script type="module" src="${esc(src)}" defer></script>`
 
 /** Human date for display: "14 Aug 2026". Never toLocaleDateString. */
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+/**
+ * The date sku2name's data last changed, as YYYY-MM-DD.
+ *
+ * Deliberately not Microsoft's "This information was last updated on ..."
+ * note. Microsoft edited the reference on 29 September 2026 (Viva Glint gained
+ * a service plan) without touching that note, so pages labelled with it went
+ * on saying "synced 19 Aug 2026" while carrying newer data, which read as two
+ * months stale. The note is still shown on /data/, under its own name.
+ *
+ * fetchedAt is written only by an ingest run whose dataset actually moved
+ * (see ingest.mjs), so its date is the day a change reached sku2name: within a
+ * day of Microsoft making it, given the daily refresh, and it covers changes
+ * that only touch the CSV, which no markdown date would. Falls back to
+ * Microsoft's note for a dataset written before fetchedAt existed.
+ */
+export function dataUpdatedIso(meta) {
+  return meta?.fetchedAt?.slice(0, 10) || meta?.document?.lastUpdated || null;
+}
+
 export function formatDate(iso) {
   if (!iso) return null;
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);

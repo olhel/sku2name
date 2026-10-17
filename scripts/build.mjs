@@ -23,7 +23,7 @@ import { stripCssComments } from '../src/lib/css.mjs';
 import { stripJsComments } from '../src/lib/js.mjs';
 import { byCodeUnit } from '../src/lib/sort.mjs';
 import { findSimilar } from '../src/lib/similar.mjs';
-import { formatDate } from '../src/render/layout.mjs';
+import { formatDate, dataUpdatedIso } from '../src/render/layout.mjs';
 import { stableStringify, compactStringify } from '../src/lib/stable-json.mjs';
 import { renderSkuPage, skuPath } from '../src/render/page-sku.mjs';
 import { renderPlanPage, planPath, planHeading } from '../src/render/page-plan.mjs';
@@ -367,7 +367,7 @@ async function main() {
   await emit('data/service-plans.json', stableStringify(servicePlans));
   await emit('data/source-meta.json', stableStringify(meta));
   // MIT requires the notice to travel with substantial portions of the work.
-  await emit('data/NOTICE.txt', renderNoticeText({ syncedLabel: formatDate(meta.document?.lastUpdated) }));
+  await emit('data/NOTICE.txt', renderNoticeText({ updatedLabel: formatDate(dataUpdatedIso(meta)) }));
   await emit('data/id-map.json', compactStringify(buildIdMap({ skus, servicePlans, tombstonePaths })));
 
   // When each URL last actually changed, from the reconstructed history.

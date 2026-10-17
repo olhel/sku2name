@@ -48,7 +48,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.`;
 
 /** The NOTICE text shipped alongside the JSON downloads. */
-export function renderNoticeText({ syncedLabel = null } = {}) {
+export function renderNoticeText({ updatedLabel = null } = {}) {
   return `sku2name — third-party attribution
 ==================================
 
@@ -60,7 +60,7 @@ Microsoft publishes in two formats:
   docs/identity/users/licensing-service-plan-reference.md
 
   ${UPSTREAM_LICENSE.csvUrl}
-${syncedLabel ? `\n  Synced ${syncedLabel}\n` : ''}
+${updatedLabel ? `\n  Data last updated ${updatedLabel}\n` : ''}
 That documentation is licensed by ${UPSTREAM_LICENSE.holder} under the MIT
 License, reproduced in full below as that license requires. The CSV is not in
 the repository, but the reference introduces it as "a CSV version of this

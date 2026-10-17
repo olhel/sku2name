@@ -5,7 +5,7 @@
 // that direction, so it goes above the fold, not below.
 
 import { html, raw } from '../lib/html.mjs';
-import { renderPage, canonical, buildTitle, trimDescription, formatDate, formatNumber } from './layout.mjs';
+import { renderPage, canonical, buildTitle, trimDescription, formatDate, dataUpdatedIso, formatNumber } from './layout.mjs';
 import {
   breadcrumb,
   summaryRow,
@@ -117,8 +117,8 @@ export function renderPlanPage({ plan, skus, conflicts, meta, assets }) {
     body,
     assets,
     scripts: skuCount > 12 ? [assets.filter] : [],
-    syncedIso: meta.document?.lastUpdated,
-    syncedLabel: formatDate(meta.document?.lastUpdated),
+    syncedIso: dataUpdatedIso(meta),
+    syncedLabel: formatDate(dataUpdatedIso(meta)),
     history: meta.history,
     jsonLdBlocks: [
       {

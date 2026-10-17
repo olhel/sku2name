@@ -10,11 +10,11 @@
 // crawl hub the sitemap points at anyway.
 
 import { html } from '../lib/html.mjs';
-import { renderPage, canonical, formatDate, formatNumber } from './layout.mjs';
+import { renderPage, canonical, formatDate, dataUpdatedIso, formatNumber } from './layout.mjs';
 
 
 export function renderHomePage({ meta, assets, counts }) {
-  const synced = formatDate(meta.document?.lastUpdated);
+  const synced = formatDate(dataUpdatedIso(meta));
 
   const body = html`<div class="home">
       <h1 class="vh">Look up any Microsoft 365 license SKU or service plan</h1>
@@ -75,7 +75,7 @@ export function renderHomePage({ meta, assets, counts }) {
     body,
     assets,
     scripts: [assets.search],
-    syncedIso: meta.document?.lastUpdated,
+    syncedIso: dataUpdatedIso(meta),
     syncedLabel: synced,
     history: meta.history,
     jsonLdBlocks: [

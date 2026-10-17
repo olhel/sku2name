@@ -253,8 +253,39 @@ test('a quiet year says nothing rather than advertising zero', async () => {
       syncedLabel: '19 Aug 2026', history,
     });
     assert.ok(!/in the last 12 months/.test(page), JSON.stringify(history));
-    assert.match(page, /synced 19 Aug 2026/, 'the sync line still renders');
+    assert.match(page, /updated 19 Aug 2026 and checked daily/, 'the date line still renders');
   }
+});
+
+/* ---------- which date the site claims ---------- */
+
+// Microsoft edited the reference on 29 September 2026 without bumping its own
+// "last updated" note, so every page said "synced 19 Aug 2026" while carrying
+// data from a month later. The site's date is when its data last changed.
+test('the data date is when the data last changed, not Microsoft\'s note', async () => {
+  const { dataUpdatedIso } = await import('../src/render/layout.mjs');
+  const meta = {
+    fetchedAt: '2026-09-30T11:11:20.603Z',
+    document: { lastUpdated: '2026-08-19', msDate: '2026-08-18' },
+  };
+  assert.equal(dataUpdatedIso(meta), '2026-09-30');
+});
+
+test('a dataset written before fetchedAt existed falls back to Microsoft\'s note', async () => {
+  const { dataUpdatedIso } = await import('../src/render/layout.mjs');
+  assert.equal(dataUpdatedIso({ document: { lastUpdated: '2026-08-19' } }), '2026-08-19');
+  assert.equal(dataUpdatedIso({}), null);
+  assert.equal(dataUpdatedIso(null), null);
+});
+
+test('the provenance line on every SKU and plan page uses the same date', async () => {
+  const { provenance } = await import('../src/render/components.mjs');
+  const line = String(provenance({
+    fetchedAt: '2026-09-30T11:11:20.603Z',
+    document: { lastUpdated: '2026-08-19' },
+  }));
+  assert.match(line, /updated <time datetime="2026-09-30">30 Sep 2026<\/time>/);
+  assert.ok(!/19 Aug 2026/.test(line), 'Microsoft\'s note must not leak into the provenance line');
 });
 
 /* ---------- sitemap lastmod ---------- */

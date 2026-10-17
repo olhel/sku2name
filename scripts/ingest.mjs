@@ -26,7 +26,7 @@ import { validate, formatReport } from '../src/ingest/validate.mjs';
 import { emptyRegistry } from '../src/ingest/slug-registry.mjs';
 import { stableStringify } from '../src/lib/stable-json.mjs';
 import { renderNoticeText } from '../src/render/attribution.mjs';
-import { formatDate } from '../src/render/layout.mjs';
+import { formatDate, dataUpdatedIso } from '../src/render/layout.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_DIR = join(ROOT, 'data');
@@ -236,10 +236,13 @@ async function main() {
   }
 
   // MIT requires the upstream notice to travel with substantial portions of
-  // the work. Regenerated here so its sync date always matches the dataset.
+  // the work. Regenerated here so its date always matches the dataset: the
+  // meta just written if the data moved, otherwise the one already in effect,
+  // so an unchanged run cannot restamp it with today.
+  const effectiveMeta = datasetMoved ? sourceMeta : previousMeta;
   await writeAtomic(
     join(ROOT, 'NOTICE'),
-    renderNoticeText({ syncedLabel: formatDate(merged.document?.lastUpdated) })
+    renderNoticeText({ updatedLabel: formatDate(dataUpdatedIso(effectiveMeta)) })
   );
 
   console.log(`\nWrote data/ at ${dataset.datasetHash}`);

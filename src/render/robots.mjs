@@ -1,7 +1,7 @@
 // robots.txt and llms.txt.
 
 import { SITE } from './layout.mjs';
-import { formatDate, formatNumber } from './layout.mjs';
+import { formatDate, formatNumber, dataUpdatedIso } from './layout.mjs';
 
 export function renderRobots() {
   // No directive points at llms.txt. There was an `LLM-Content:` line here,
@@ -26,7 +26,7 @@ Sitemap: ${SITE.origin}/sitemap.xml
 }
 
 export function renderLlmsTxt({ counts, meta }) {
-  const synced = formatDate(meta.document?.lastUpdated) || 'unknown';
+  const updated = formatDate(dataUpdatedIso(meta)) || 'unknown';
   const o = SITE.origin;
 
   // llmstxt.org expects markdown: an H1, a blockquote summary, then sections of
@@ -44,7 +44,7 @@ export function renderLlmsTxt({ counts, meta }) {
 > friendly name, the technical identifiers, and the relationships in both directions.
 
 Covers ${formatNumber(counts.skus)} license SKUs and ${formatNumber(counts.servicePlans)} service
-plans with ${formatNumber(counts.edges)} relationships between them. Synced ${synced}.
+plans with ${formatNumber(counts.edges)} relationships between them. Updated ${updated}, checked daily.
 No sign-in, no tenant connection, no Microsoft Graph consent.
 
 ## Machine-readable data

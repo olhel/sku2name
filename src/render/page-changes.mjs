@@ -23,7 +23,7 @@
 // reporting those as renames would bury the real ones and read as automated.
 
 import { html, raw } from '../lib/html.mjs';
-import { renderPage, buildTitle, formatDate, formatNumber } from './layout.mjs';
+import { renderPage, buildTitle, formatDate, dataUpdatedIso, formatNumber } from './layout.mjs';
 import { breadcrumb, ctaCard } from './components.mjs';
 import { byCodeUnit } from '../lib/sort.mjs';
 
@@ -240,8 +240,8 @@ export function renderChangesPage({ year, days, total, years, resolve, meta, ass
     path,
     body,
     assets,
-    syncedIso: meta.document?.lastUpdated,
-    syncedLabel: formatDate(meta.document?.lastUpdated),
+    syncedIso: dataUpdatedIso(meta),
+    syncedLabel: formatDate(dataUpdatedIso(meta)),
     history: meta.history,
   });
 }

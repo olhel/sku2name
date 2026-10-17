@@ -1,13 +1,13 @@
 // Browse, about, data, 404, disambiguation and GUID-not-found pages.
 
 import { html, raw, esc } from '../lib/html.mjs';
-import { renderPage, canonical, buildTitle, formatDate, formatNumber, SITE } from './layout.mjs';
+import { renderPage, canonical, buildTitle, formatDate, dataUpdatedIso, formatNumber, SITE } from './layout.mjs';
 import { breadcrumb, ctaCard, summaryRow, provenance } from './components.mjs';
 import { UPSTREAM_LICENSE } from './attribution.mjs';
 
 const common = (meta) => ({
-  syncedIso: meta.document?.lastUpdated,
-  syncedLabel: formatDate(meta.document?.lastUpdated),
+  syncedIso: dataUpdatedIso(meta),
+  syncedLabel: formatDate(dataUpdatedIso(meta)),
   history: meta.history,
 });
 
@@ -320,6 +320,7 @@ export function renderDataPage({ meta, assets, counts }) {
 
       <h2>Current sync</h2>
       <dl class="summary card">
+        ${row('Data last changed', formatDate(dataUpdatedIso(meta)) || 'unknown')}
         ${row('Microsoft last updated', formatDate(meta.document?.lastUpdated) || 'unknown')}
         ${row('Document ms.date', meta.document?.msDate || 'unknown')}
         ${row('Upstream commit', markdown.commitSha ? markdown.commitSha.slice(0, 12) : 'unavailable')}
