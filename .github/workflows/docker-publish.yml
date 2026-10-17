@@ -8,6 +8,12 @@ on:
   # GITHUB_TOKEN does NOT trigger other workflows, so without this the data
   # commit would land and the site would silently never redeploy.
   workflow_call:
+    inputs:
+      ref:
+        description: Commit to build and deploy. Defaults to the triggering commit.
+        type: string
+        required: false
+        default: ''
 
 env:
   IMAGE_NAME: ghcr.io/olhel/sku2name
@@ -18,8 +24,41 @@ jobs:
     permissions:
       contents: read
       packages: write
+    outputs:
+      sha: ${{ steps.rev.outputs.sha }}
     steps:
+      # A called workflow sees the caller's github.sha. For a scheduled refresh
+      # that is the commit main pointed at when the schedule fired, from BEFORE
+      # the refresh pushed its data commit. Checking that out rebuilt the old
+      # site, tagged it with the old SHA, and redeployed an image ACA was
+      # already running: no new revision, every step green. The 30 September
+      # 2026 refresh committed 402c1b6 and deployed eafaae3, and production
+      # served 27 August data for 17 days. The refresh now passes the commit
+      # it pushed, and everything below keys off what was actually checked out.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+
+      # Inside a called workflow, github.workflow is the CALLER's name. So when
+      # this runs on behalf of another workflow, it must have been told which
+      # commit to ship; falling back to github.sha there is the original bug,
+      # and it would pass every later check. Fail loudly instead.
+      - name: Resolve the commit being built
+        id: rev
+        run: |
+          sha=$(git rev-parse HEAD)
+          if [ "${{ github.workflow }}" != "Publish image" ]; then
+            if [ -z "${{ inputs.ref }}" ]; then
+              echo "::error::Called by '${{ github.workflow }}' without a ref. Refusing to ship ${{ github.sha }}, the commit that run started on."
+              exit 1
+            fi
+            if [ "$sha" != "${{ inputs.ref }}" ]; then
+              echo "::error::Checked out $sha but was asked to ship ${{ inputs.ref }}."
+              exit 1
+            fi
+          fi
+          echo "Building $sha"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       - uses: docker/setup-buildx-action@v3
 
@@ -36,7 +75,7 @@ jobs:
           platforms: linux/amd64
           tags: |
             ${{ env.IMAGE_NAME }}:latest
-            ${{ env.IMAGE_NAME }}:${{ github.sha }}
+            ${{ env.IMAGE_NAME }}:${{ steps.rev.outputs.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -66,11 +105,33 @@ jobs:
 
       - name: Point the container app at this build
         run: |
-          az containerapp update             --name "${{ vars.AZURE_APP_NAME }}"             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}"             --image "${{ env.IMAGE_NAME }}:${{ github.sha }}"
+          az containerapp update             --name "${{ vars.AZURE_APP_NAME }}"             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}"             --image "${{ env.IMAGE_NAME }}:${{ needs.publish.outputs.sha }}"
 
+      # A health probe alone cannot tell a new revision from the old one still
+      # answering, which is how a deploy of the wrong commit passed this step.
+      # So first require that the latest ready revision is running exactly the
+      # image built above, then check it answers.
       - name: Check the new revision is actually serving
+        env:
+          EXPECTED: ${{ env.IMAGE_NAME }}:${{ needs.publish.outputs.sha }}
         run: |
-          fqdn=$(az containerapp show             --name "${{ vars.AZURE_APP_NAME }}"             --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}"             --query properties.configuration.ingress.fqdn -o tsv)
+          app="${{ vars.AZURE_APP_NAME }}"
+          rg="${{ vars.AZURE_RESOURCE_GROUP }}"
+          serving=""
+          for i in $(seq 1 30); do
+            rev=$(az containerapp show --name "$app" --resource-group "$rg" --query properties.latestReadyRevisionName -o tsv)
+            serving=$(az containerapp revision show --name "$app" --resource-group "$rg" --revision "$rev" --query "properties.template.containers[0].image" -o tsv)
+            if [ "$serving" = "$EXPECTED" ]; then
+              echo "revision $rev is running $EXPECTED"
+              break
+            fi
+            sleep 5
+          done
+          if [ "$serving" != "$EXPECTED" ]; then
+            echo "latest ready revision runs $serving, expected $EXPECTED"
+            exit 1
+          fi
+          fqdn=$(az containerapp show             --name "$app"             --resource-group "$rg"             --query properties.configuration.ingress.fqdn -o tsv)
           for i in $(seq 1 30); do
             code=$(curl -s -o /dev/null -w '%{http_code}' "https://$fqdn/healthz" || true)
             if [ "$code" = "200" ]; then

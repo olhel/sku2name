@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.ingest.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
 
@@ -94,6 +95,7 @@ jobs:
           npm run verify
 
       - name: Commit
+        id: commit
         if: steps.ingest.outputs.changed == 'true'
         run: |
           HASH=$(node -e "console.log(require('./data/source-meta.json').datasetHash)")
@@ -107,6 +109,7 @@ jobs:
           $COUNTS
           $HASH"
           git push
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
   # Invoked directly rather than relying on the push above, because a push made
   # with the default GITHUB_TOKEN does not trigger other workflows.
@@ -114,6 +117,12 @@ jobs:
     needs: refresh
     if: needs.refresh.outputs.changed == 'true'
     uses: ./.github/workflows/docker-publish.yml
+    # The commit just pushed, not github.sha. In this run github.sha is the
+    # commit the schedule fired on, which predates the data commit, so without
+    # this the deploy rebuilds and redeploys the site as it was before the
+    # refresh. See the checkout step in docker-publish.yml.
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}
     permissions:
       contents: read
       packages: write
