@@ -138,16 +138,30 @@ test('fails when the count falls below the absolute floor', () => {
 });
 
 // Cross-source agreement: the checks that only exist because two files are parsed.
-test('warns on a first missing source and fails on the second consecutive one', () => {
+// The previous version of this test passed a streak counter that ingest never
+// supplied, so it was green while the production path could only ever warn.
+// These call validate exactly as ingest does, with no streak at all.
+test('a missing markdown source fails the first run, it does not warn', () => {
   const dataset = makeDataset();
   const merged = makeMerged({ sourcesUsed: ['csv'] });
+  const result = validate({ allowlist, merged, dataset, options: {} });
+  assert.ok(codes(result).includes('E9'), 'MicrosoftDocs repos going private must not publish a CSV-only dataset');
+  assert.equal(result.ok, false);
+});
 
-  const first = validate({ allowlist, merged, dataset, options: { sourcesMissingStreak: 0 } });
-  assert.ok(first.warnings.some((w) => w.code === 'W2'));
-  assert.ok(!codes(first).includes('E9'));
+test('a missing CSV source fails the first run too', () => {
+  const dataset = makeDataset();
+  const merged = makeMerged({ sourcesUsed: ['md'] });
+  const result = validate({ allowlist, merged, dataset, options: {} });
+  assert.ok(codes(result).includes('E9'));
+  assert.equal(result.ok, false);
+});
 
-  const second = validate({ allowlist, merged, dataset, options: { sourcesMissingStreak: 1 } });
-  assert.ok(codes(second).includes('E9'));
+test('both sources present raises no E9', () => {
+  const dataset = makeDataset();
+  const merged = makeMerged({ sourcesUsed: ['csv', 'md'] });
+  const result = validate({ allowlist, merged, dataset, options: {} });
+  assert.ok(!codes(result).includes('E9'));
 });
 
 test('fails when one source starts carrying the dataset alone', () => {

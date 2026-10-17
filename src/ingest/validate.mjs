@@ -24,7 +24,7 @@ const DEFAULT_BANDS = {
  * @param {object} [input.previous] previous normalized dataset, if any
  * @param {object} input.allowlist quirks-allowlist.json
  * @param {object} [input.previousRegistry]
- * @param {{allowLargeChange?: boolean, sourcesMissingStreak?: number}} [input.options]
+ * @param {{allowLargeChange?: boolean}} [input.options]
  * @returns {{errors: object[], warnings: object[], ok: boolean}}
  */
 export function validate({
@@ -109,17 +109,28 @@ export function validate({
   // --- cross-source agreement ---------------------------------------------
   // This is the check that only exists because there are two sources, and it
   // is the main reason to carry both.
+  //
+  // A missing source is an error on the first run, not a warning. Each source
+  // carries things the other cannot, so a one-source dataset is not a smaller
+  // version of the real one, it is a worse one. Measured by pointing the
+  // markdown at a 404: a CSV-only run regressed 15 SKU names (Microsoft
+  // Defender Suite back to "Microsoft 365 E5 Security", "Trial" to "Tria"),
+  // dropped Teams_Room_Premium to a tombstone, and wiped all seven
+  // incompatibility groups. The count bands passed all of it.
+  //
+  // This used to warn on a first miss and escalate on the second, but ingest
+  // never supplied the streak, so the escalation could not fire and a missing
+  // source would have published degraded data every day indefinitely. Failing
+  // here keeps the last good dataset serving and opens the refresh issue,
+  // which is the right outcome whether the cause is a transient blip or a
+  // source gone for good (MicrosoftDocs repos are being made private through
+  // the end of 2026).
   const sourcesUsed = merged.sourcesUsed || [];
   if (sourcesUsed.length < 2) {
     const missing = ['csv', 'md'].filter((source) => !sourcesUsed.includes(source));
-    const streak = options.sourcesMissingStreak || 0;
-    if (streak >= 1) {
-      fail('E9', `Source(s) missing on ${streak + 1} consecutive runs: ${missing.join(', ')}`, { missing, streak });
-    } else {
-      warn('W2', `Source(s) missing this run: ${missing.join(', ')}. A second consecutive miss is an error.`, {
-        missing,
-      });
-    }
+    fail('E9', `Source(s) unavailable this run: ${missing.join(', ')}. A one-source dataset is not published.`, {
+      missing,
+    });
   } else {
     const skuShare = safeShare(dataset.counts.skusFromCsvOnly, dataset.counts.skus);
     const mdSkuShare = safeShare(dataset.counts.skusFromMdOnly, dataset.counts.skus);

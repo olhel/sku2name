@@ -57,10 +57,11 @@ async function loadSources() {
   }
 
   console.log('Fetching upstream sources...');
-  // A CSV failure is survivable: the run continues markdown-only with a loud
-  // warning, because a CDN blob with no version history is exactly the kind of
-  // dependency that vanishes without notice. A markdown failure is likewise
-  // survivable. Losing BOTH is what the gate turns into an error.
+  // A failed fetch is caught here rather than thrown so the run can report
+  // which source went missing. It does not continue on one source: the gate
+  // turns any missing source into E9, nothing is written, and the last good
+  // dataset keeps serving. See the cross-source block in validate.mjs for why
+  // a one-source dataset is worse than no update.
   const [csv, markdown, commit] = await Promise.all([
     fetchSource(SOURCES.csv).catch((error) => {
       console.warn(`WARNING: CSV source unavailable: ${error.message}`);
